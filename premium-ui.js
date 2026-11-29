@@ -379,11 +379,11 @@ const PremiumUI = {
         <span style="float:right;font-size:22px;font-weight:bold;color:#1565C0;">$7.99</span>
 
         <div style="font-size:14px;margin:8px 0 0 24px;">
-          2 devices<br>
-          All 250 phrases<br>
-          Lifetime access<br>
-          <strong style="color:#174B32;">Save $1.99</strong><br>
-          Perfect for couples and travel partners
+          Any 2 supported devices<br>
+All 250 phrases<br>
+Lifetime access<br>
+<strong style="color:#174B32;">Save $1.99 compared with two Individual plans</strong><br>
+Share with a partner or friend, or learn across your own mobile, laptop or tablet.
         </div>
 
       </label>
