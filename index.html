@@ -2225,8 +2225,15 @@ video.play().catch(function(err) {
 function closePhrasePlayer() {
   var video = document.getElementById('phrase-video');
   video.pause();
+
   document.getElementById('phrase-player').style.display = 'none';
-  document.getElementById('phrases-list').style.display = 'block';
+
+  if (window.tttFromSearch) {
+    window.tttFromSearch = false;
+    document.getElementById('premium-categories').style.display = 'block';
+  } else {
+    document.getElementById('phrases-list').style.display = 'block';
+  }
 }
 
 
