@@ -2134,7 +2134,7 @@ function closeCategory() {
 
 async function openPhrase(p) {
   document.getElementById('phrases-list').style.display = 'none';
-
+  document.getElementById('premium-categories').style.display = 'none';
   var isEnglish = window.learningLang === 'english';
 
   document.getElementById('phrase-player-title').textContent = p.english;
