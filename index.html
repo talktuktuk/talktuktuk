@@ -877,11 +877,10 @@ if (!words.some(function(word) {
 
       var item = document.createElement('div');
       item.className = 'song-item';
-      tem.style.cssText = 'padding:14px;cursor:pointer;';
 
-item.textContent = p.english + ' — ' + p.khmer;
+item.style.cssText = 'padding:14px;cursor:pointer;font-size:18px;font-weight:700;';
 
-      item.textContent = p.english + ' — ' + p.khmer;
+item.textContent = window.learningLang === 'english' ? p.khmer : p.english;
 
       item.onclick = function() {
   window.tttFromSearch = true;
