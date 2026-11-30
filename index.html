@@ -866,7 +866,40 @@ function openPremiumCategory(cat, situation) {
   `;
 
   phrasesList.appendChild(back);
+var topics = [...new Set(
+  premiumPhrases[cat].map(function(p) {
+    return p.situation;
+  }).filter(Boolean)
+)];
 
+if (topics.length > 1) {
+  var topicBar = document.createElement('div');
+  topicBar.style.cssText =
+    'display:flex;flex-wrap:wrap;gap:8px;margin:12px;';
+
+  ['All phrases'].concat(topics).forEach(function(topic, i) {
+    var btn = document.createElement('button');
+    var value = i === 0 ? '' : topic;
+
+    btn.textContent = topic;
+    btn.style.cssText =
+      'border:none;border-radius:20px;padding:10px 14px;font-size:13px;font-weight:700;cursor:pointer;';
+
+    btn.style.background =
+      (situation || '') === value ? '#FFD600' : '#1565C0';
+
+    btn.style.color =
+      (situation || '') === value ? '#1a1a2e' : 'white';
+
+    btn.onclick = function() {
+      openPremiumCategory(cat, value);
+    };
+
+    topicBar.appendChild(btn);
+  });
+
+  phrasesList.appendChild(topicBar);
+}
   var list = document.createElement('div');
 
   list.className = 'song-list';
