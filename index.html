@@ -865,7 +865,7 @@ function searchPremiumPhrases(value) {
   p.english,
   p.khmer,
   p.situation
-].join(' ').toLowerCase();
+].join(' ').toLowerCase().replace(/\s+/g, ' ').trim();
 
     if (!(' ' + searchable).includes(' ' + query)) return;
 
