@@ -871,8 +871,9 @@ function searchPremiumPhrases(value) {
       item.textContent = p.english + ' — ' + p.khmer;
 
       item.onclick = function() {
-        openPhrase(p);
-      };
+  window.tttFromSearch = true;
+  openPhrase(p);
+};
 
       results.appendChild(item);
 
