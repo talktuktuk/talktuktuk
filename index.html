@@ -2759,12 +2759,14 @@ status.textContent = '✓ All 200 Premium phrases available offline';
 
   } else {
 
-    button.textContent = 'Try Premium Download Again';
+    button.textContent = 'Download Remaining ' + failed +
+  (failed === 1 ? ' Video' : ' Videos');
 
-    status.textContent =
-      'Saved ' + (downloaded + skipped) +
- ' videos. ' + failed + ' failed. Failed IDs: ' +
-failedIDs.join(', ') + '. Error: ' + firstError;
+status.textContent =
+  'Almost there! 🛺 ' + (downloaded + skipped) +
+  ' of 200 videos downloaded. Your downloaded videos are safe. Simply click the button to download the remaining videos.';
+
+console.warn('Failed IDs:', failedIDs.join(', '), 'Error:', firstError);
       }
 }
   function initApp(source) {
