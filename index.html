@@ -805,6 +805,16 @@ var labels = {
 
 function closePremiumCategories() {
 
+  function closePremiumCategories() {
+
+  var searchBox = document.querySelector('#premium-category-list input');
+
+  if (searchBox && searchBox.value.trim()) {
+    searchBox.value = '';
+    searchPremiumPhrases('');
+    return;
+  }
+
   document.getElementById('premium-categories').style.display = 'none';
   document.getElementById('phrases-list').style.display = 'none';
   document.getElementById('phrase-player').style.display = 'none';
