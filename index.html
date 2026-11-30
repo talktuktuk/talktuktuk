@@ -867,11 +867,7 @@ function searchPremiumPhrases(value) {
   p.situation
 ].join(' ').toLowerCase();
 
-    var words = searchable.split(/\s+/);
-
-if (!words.some(function(word) {
-  return word.startsWith(query);
-}) && !searchable.includes(' ' + query)) return;
+    if (!(' ' + searchable).includes(' ' + query)) return;
 
       count++;
 
