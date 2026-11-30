@@ -705,7 +705,19 @@ function openPremiumCategories() {
   var list = document.getElementById('premium-category-list');
 
   list.innerHTML = '';
+var searchBox = document.createElement('input');
 
+searchBox.type = 'search';
+searchBox.placeholder = '🔍 Search Premium phrases...';
+
+searchBox.style.cssText =
+  'width:100%;padding:14px;margin-bottom:12px;border:2px solid #FFD600;border-radius:12px;font-size:16px;box-sizing:border-box;';
+
+searchBox.oninput = function() {
+  searchPremiumPhrases(this.value);
+};
+
+list.appendChild(searchBox);
 var labels = {
     survival: '🛺 Cambodia Survival Kit',
     bar: '🍻 Nightlife & Bar Survival',
