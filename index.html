@@ -2201,10 +2201,10 @@ if (p.id && Object.values(premiumPhrases).flat().some(function(phrase) {
 
   } catch (err) {
 
-    console.error('Premium video error:', err);
-    alert('Sorry, this Premium video could not be loaded.');
-    document.getElementById('phrases-list').style.display = 'block';
-    return;
+   console.error('Premium video error:', err);
+alert('Sorry, this Premium video could not be loaded.');
+closePhrasePlayer();
+return;
   }
 
 } else {
