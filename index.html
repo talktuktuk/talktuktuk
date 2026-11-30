@@ -827,7 +827,66 @@ function getPremiumIcon(cat) {
 
   return premiumIcons[cat] || '⭐';
 }
+function searchPremiumPhrases(value) {
 
+  var query = value.trim().toLowerCase();
+  var list = document.getElementById('premium-category-list');
+
+  var oldResults = document.getElementById('premium-search-results');
+
+  if (oldResults) oldResults.remove();
+
+  Array.from(list.children).forEach(function(el) {
+    if (el.tagName !== 'INPUT') {
+      el.style.display = query ? 'none' : '';
+    }
+  });
+
+  if (!query) return;
+
+  var results = document.createElement('div');
+  results.id = 'premium-search-results';
+
+  var count = 0;
+
+  Object.keys(premiumPhrases).forEach(function(cat) {
+
+    premiumPhrases[cat].forEach(function(p) {
+
+      var searchable = [
+        p.english,
+        p.khmer,
+        p.phonetic,
+        p.situation
+      ].join(' ').toLowerCase();
+
+      if (!searchable.includes(query)) return;
+
+      count++;
+
+      var item = document.createElement('div');
+      item.className = 'song-item';
+      item.style.cssText = 'padding:14px;cursor:pointer;';
+
+      item.textContent = p.english + ' — ' + p.khmer;
+
+      item.onclick = function() {
+        openPhrase(p);
+      };
+
+      results.appendChild(item);
+
+    });
+
+  });
+
+  if (count === 0) {
+    results.textContent = 'No matching phrases found';
+    results.style.cssText = 'padding:15px;color:white;';
+  }
+
+  list.appendChild(results);
+}
 function openPremiumCategory(cat, situation) {
 
   if (!PremiumLicense.isUnlocked()) {
