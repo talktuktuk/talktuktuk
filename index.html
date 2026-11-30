@@ -816,7 +816,7 @@ function getPremiumIcon(cat) {
   return premiumIcons[cat] || '⭐';
 }
 
-function openPremiumCategory(cat) {
+function openPremiumCategory(cat, situation) {
 
   if (!PremiumLicense.isUnlocked()) {
     PremiumUI.showPaymentPrompt();
