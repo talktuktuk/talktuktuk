@@ -871,7 +871,9 @@ function openPremiumCategory(cat, situation) {
 
   list.className = 'song-list';
 
-  premiumPhrases[cat].forEach(function(p) {
+  premiumPhrases[cat].filter(function(p) {
+  return !situation || p.situation === situation;
+}).forEach(function(p) {
 
     var div = document.createElement('div');
 
