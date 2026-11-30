@@ -862,11 +862,10 @@ function searchPremiumPhrases(value) {
     premiumPhrases[cat].forEach(function(p) {
 
       var searchable = [
-        p.english,
-        p.khmer,
-        p.phonetic,
-        p.situation
-      ].join(' ').toLowerCase();
+  p.english,
+  p.khmer,
+  p.situation
+].join(' ').toLowerCase();
 
     var words = searchable.split(/\s+/);
 
