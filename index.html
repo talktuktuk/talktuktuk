@@ -2094,7 +2094,19 @@ function setLang(lang) {
 function renderLanguageTips() {
   var container = document.getElementById('language-tips-content');
   if (!container) return;
+var isEnglish = window.learningLang === 'english';
+  var tipsPanel = document.getElementById('panel-tips');
 
+  tipsPanel.querySelector('.about-title').textContent =
+    isEnglish ? '💡 គន្លឹះរៀនភាសា' : '💡 Language Tips';
+
+  tipsPanel.querySelector('.about-text').textContent =
+    isEnglish
+    ? 'គន្លឹះខ្លីៗដែលជួយឱ្យការរៀនភាសាកាន់តែងាយស្រួល!'
+    : 'Little tips that make learning a new language easier!';
+
+  tipsPanel.querySelector('button').textContent =
+    isEnglish ? '⬅ ត្រឡប់ក្រោយ' : '⬅ Back';
   var khmerTips = [
     {
       title: '❓ Asking questions – Te',
