@@ -858,6 +858,7 @@ function searchPremiumPhrases(value) {
     .replace(/'ll\b/g, ' will')
     .replace(/'s\b/g, ' is')
     .replace(/\bcan not\b/g, 'cannot')
+    .replace(/\b(the|a|an)\b/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
 }
