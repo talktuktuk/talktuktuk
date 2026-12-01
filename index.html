@@ -837,7 +837,24 @@ function getPremiumIcon(cat) {
 }
 function searchPremiumPhrases(value) {
 
-  var query = value.trim().toLowerCase();
+  function normalizeSearch(text) {
+  return (text || '')
+    .toLowerCase()
+    .replace(/[’‘]/g, "'")
+    .replace(/\bcan't\b/g, 'cannot')
+    .replace(/\bwon't\b/g, 'will not')
+    .replace(/\bi'm\b/g, 'i am')
+    .replace(/n't\b/g, ' not')
+    .replace(/'re\b/g, ' are')
+    .replace(/'ve\b/g, ' have')
+    .replace(/'ll\b/g, ' will')
+    .replace(/'s\b/g, ' is')
+    .replace(/\bcan not\b/g, 'cannot')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+var query = normalizeSearch(value);
   var list = document.getElementById('premium-category-list');
 
   var oldResults = document.getElementById('premium-search-results');
