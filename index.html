@@ -900,11 +900,13 @@ var query = rawQuery.length === 1
 
 var queryWords = query.split(/[^a-z0-9]+/).filter(Boolean);
 
-var matched = queryWords.length > 0 && queryWords.every(function(q) {
-  return words.some(function(w) {
-    return q.length === 1 ? w === q : w.startsWith(q);
-  });
-});
+var matched = rawQuery.length === 1
+  ? (p.english || '').trim().toLowerCase().startsWith(rawQuery)
+  : queryWords.length > 0 && queryWords.every(function(q) {
+      return words.some(function(w) {
+        return q.length === 1 ? w === q : w.startsWith(q);
+      });
+    });
 
 if (!matched) return;
 
