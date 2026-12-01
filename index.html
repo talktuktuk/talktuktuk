@@ -2087,7 +2087,129 @@ function setLang(lang) {
     }
   });
 }
+function renderLanguageTips() {
+  var container = document.getElementById('language-tips-content');
+  if (!container) return;
 
+  var khmerTips = [
+    {
+      title: '❓ Asking questions – Te',
+      explanation: 'Adding Te (ទេ) to the end of a statement can turn it into a yes-or-no question.',
+      examples: [
+        ['អ្នកចូលចិត្តកាហ្វេ', 'Neak jol jet cafe', 'You like coffee'],
+        ['អ្នកចូលចិត្តកាហ្វេទេ?', 'Neak jol jet cafe te?', 'Do you like coffee?']
+      ]
+    },
+    {
+      title: '🔄 Different word order',
+      explanation: 'In Khmer, describing words usually come after the thing being described.',
+      examples: [
+        ['ទឹកត្រជាក់', 'Teuk trojeak', 'Cold water – Water cold'],
+        ['ផ្ទះធំ', 'Pteah tom', 'Big house – House big'],
+        ['ឡានក្រហម', 'Lan krohom', 'Red car – Car red']
+      ]
+    },
+    {
+      title: '👤 I, me and my',
+      explanation: 'Khnyom means both I and me. Put it after a noun to show ownership.',
+      examples: [
+        ['ខ្ញុំ', 'Khnyom', 'I / Me'],
+        ['ឡានខ្ញុំ', 'Lan khnyom', 'My car'],
+        ['ផ្ទះខ្ញុំ', 'Pteah khnyom', 'My house']
+      ]
+    },
+    {
+      title: '🍜 Verbs stay the same',
+      explanation: 'Khmer verbs do not change depending on who is doing something.',
+      examples: [
+        ['ខ្ញុំញ៉ាំ', 'Khnyom nyam', 'I eat'],
+        ['អ្នកញ៉ាំ', 'Neak nyam', 'You eat'],
+        ['គាត់ញ៉ាំ', 'Koat nyam', 'He / She eats']
+      ]
+    },
+    {
+      title: '🚫 Saying no or not',
+      explanation: 'A common way to make a negative sentence is to put Ot before the verb and Te at the end.',
+      examples: [
+        ['ខ្ញុំដឹង', 'Khnyom deng', 'I know'],
+        ['ខ្ញុំអត់ដឹងទេ', 'Khnyom ot deng te', "I don't know"],
+        ['ខ្ញុំអត់យល់ទេ', 'Khnyom ot yol te', "I don't understand"]
+      ]
+    }
+  ];
+
+  var englishTips = [
+    {
+      title: '❓ ការសួរសំណួរ',
+      explanation: 'ក្នុងភាសាអង់គ្លេស យើងអាចប្រើ Do ឬ Does នៅដើមសំណួរ។',
+      examples: [
+        ['អ្នកចូលចិត្តកាហ្វេ', '', 'You like coffee'],
+        ['អ្នកចូលចិត្តកាហ្វេទេ?', '', 'Do you like coffee?']
+      ]
+    },
+    {
+      title: '🔄 លំដាប់ពាក្យ',
+      explanation: 'ក្នុងភាសាអង់គ្លេស គុណនាមភាគច្រើននៅពីមុខនាម។',
+      examples: [
+        ['ទឹកត្រជាក់', '', 'Cold water'],
+        ['ផ្ទះធំ', '', 'Big house'],
+        ['ឡានក្រហម', '', 'Red car']
+      ]
+    },
+    {
+      title: '👤 I, Me, My',
+      explanation: 'ពាក្យ I, Me និង My មានការប្រើប្រាស់ខុសគ្នា។',
+      examples: [
+        ['ខ្ញុំញ៉ាំ', '', 'I eat'],
+        ['ជួយខ្ញុំ', '', 'Help me'],
+        ['ឡានខ្ញុំ', '', 'My car']
+      ]
+    },
+    {
+      title: '🍜 Eat / Eats',
+      explanation: 'ក្នុងភាសាអង់គ្លេស កិរិយាសព្ទខ្លះត្រូវបន្ថែម s ជាមួយ He ឬ She ក្នុងបច្ចុប្បន្នកាល។',
+      examples: [
+        ['ខ្ញុំញ៉ាំ', '', 'I eat'],
+        ['អ្នកញ៉ាំ', '', 'You eat'],
+        ['គាត់ញ៉ាំ', '', 'He eats']
+      ]
+    },
+    {
+      title: '🚫 Do not / Does not',
+      explanation: 'យើងអាចប្រើ Do not ឬ Does not ដើម្បីបង្កើតប្រយោគបដិសេធ។',
+      examples: [
+        ['ខ្ញុំដឹង', '', 'I know'],
+        ['ខ្ញុំអត់ដឹងទេ', '', "I don't know"],
+        ['គាត់អត់ដឹងទេ', '', "He doesn't know"]
+      ]
+    }
+  ];
+
+  var tips = window.learningLang === 'english'
+    ? englishTips : khmerTips;
+
+  container.innerHTML = tips.map(function(tip) {
+    return `
+      <details style="background:#FFF8DC;border:1px solid #E5C84B;border-radius:12px;margin:12px 0;padding:14px;color:#333;">
+        <summary style="font-size:16px;font-weight:bold;cursor:pointer;">
+          ${tip.title}
+        </summary>
+        <p style="font-size:14px;line-height:1.6;">
+          ${tip.explanation}
+        </p>
+        ${tip.examples.map(function(ex) {
+          return `
+            <div style="background:white;border-radius:8px;padding:12px;margin:10px 0;text-align:center;">
+              <div style="font-size:20px;color:#156534;">${ex[0]}</div>
+              ${ex[1] ? '<div style="font-size:16px;color:#555;margin:5px 0;">' + ex[1] + '</div>' : ''}
+              <div style="font-size:16px;font-weight:bold;color:#333;">${ex[2]}</div>
+            </div>
+          `;
+        }).join('')}
+      </details>
+    `;
+  }).join('');
+}
 var kidsPlayer = null;
 var pendingKidsVideo = null;
 
