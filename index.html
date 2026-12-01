@@ -1794,7 +1794,7 @@ if (tab === 'premium' && PremiumLicense.isUnlocked() && new URLSearchParams(wind
     document.getElementById('mtab-premium').classList.add('active');
   }, 0);
 }
-var tabs = ['phrases','quiz','premium','about'];
+var tabs = ['phrases','quiz','premium','tips','about'];
   tabs.forEach(function(t) {
     document.querySelectorAll('[id="panel-' + t + '"]').forEach(function(panel) {
   panel.classList.toggle('visible', t === tab);
