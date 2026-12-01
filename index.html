@@ -867,7 +867,13 @@ function searchPremiumPhrases(value) {
   p.situation
 ].join(' ').toLowerCase().replace(/\s+/g, ' ').trim();
 
-    if (!(' ' + searchable).includes(' ' + query)) return;
+    var words = searchable.split(/[^a-z0-9]+/);
+
+var matched = query.length === 1
+  ? words.includes(query)
+  : (' ' + searchable).includes(' ' + query);
+
+if (!matched) return;
 
       count++;
 
