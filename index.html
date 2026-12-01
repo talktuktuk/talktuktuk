@@ -895,9 +895,13 @@ var query = normalizeSearch(value);
 
     var words = searchable.split(/[^a-z0-9]+/);
 
-var matched = query.length === 1
-  ? words.includes(query)
-  : (' ' + searchable).includes(' ' + query);
+var queryWords = query.split(/[^a-z0-9]+/).filter(Boolean);
+
+var matched = queryWords.length > 0 && queryWords.every(function(q) {
+  return words.some(function(w) {
+    return q.length === 1 ? w === q : w.startsWith(q);
+  });
+});
 
 if (!matched) return;
 
