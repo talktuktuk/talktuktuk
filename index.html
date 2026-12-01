@@ -878,11 +878,11 @@ var query = normalizeSearch(value);
 
     premiumPhrases[cat].forEach(function(p) {
 
-      var searchable = [
+     var searchable = normalizeSearch([
   p.english,
   p.khmer,
   p.situation
-].join(' ').toLowerCase().replace(/\s+/g, ' ').trim();
+].join(' '));
 
     var words = searchable.split(/[^a-z0-9]+/);
 
