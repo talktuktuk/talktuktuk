@@ -900,7 +900,15 @@ item.textContent = window.learningLang === 'english' ? p.khmer : p.english;
     results.style.cssText = 'padding:15px;color:white;';
   }
 
-  list.appendChild(results);
+  Array.from(results.children)
+  .sort(function(a, b) {
+    return a.textContent.length - b.textContent.length;
+  })
+  .forEach(function(item) {
+    results.appendChild(item);
+  });
+
+list.appendChild(results);
 }
 function openPremiumCategory(cat, situation) {
 
