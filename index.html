@@ -3293,7 +3293,7 @@ status.textContent = '✓ All 200 Premium phrases available offline';
 
 status.textContent =
   'Almost there! 🛺 ' + (downloaded + skipped) +
-  ' of 200 videos downloaded. Your downloaded videos are safe. Simply click the button to download the remaining videos.';
+  ' of ' + (downloaded + skipped + failed) + ' videos downloaded. Your downloaded videos are safe. Simply click the button to download the remaining videos.';
 
 console.warn('Failed IDs:', failedIDs.join(', '), 'Error:', firstError);
       }
