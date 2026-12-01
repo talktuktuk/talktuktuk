@@ -863,7 +863,10 @@ function searchPremiumPhrases(value) {
     .trim();
 }
 
-var query = normalizeSearch(value);
+var rawQuery = value.trim().toLowerCase();
+var query = rawQuery.length === 1
+  ? rawQuery
+  : normalizeSearch(value);
   var list = document.getElementById('premium-category-list');
 
   var oldResults = document.getElementById('premium-search-results');
