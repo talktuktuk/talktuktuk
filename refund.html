@@ -41,6 +41,10 @@ p {font-size:14px;line-height:1.7;}
   margin-top:25px;
 }
 a {color:#1565C0;}
+.languages {display:flex;gap:10px;margin:20px 0;}
+.languages button {flex:1;padding:12px;border:1px solid #1565C0;border-radius:10px;background:white;color:#1565C0;font:inherit;cursor:pointer;}
+.languages button[aria-pressed="true"] {background:#1565C0;color:white;}
+#km-policy p {font-size:16px;line-height:1.9;}
 </style>
 </head>
 <body>
@@ -48,6 +52,11 @@ a {color:#1565C0;}
 
 <img class="logo" src="NEW_TTT_LOGO.png" alt="Talk Tuk Tuk">
 
+<div class="languages" aria-label="Language">
+<button type="button" id="en-btn" onclick="setPolicyLanguage('en')">🇬🇧 English</button>
+<button type="button" id="km-btn" onclick="setPolicyLanguage('km')">🇰🇭 ភាសាខ្មែរ</button>
+</div>
+<section id="en-policy" lang="en">
 <h1>Refund Policy</h1>
 
 <p>At Talk Tuk Tuk, we want every customer to enjoy their language learning experience.</p>
@@ -110,6 +119,57 @@ Lifetime access on two registered devices or browser installations.</p>
 
 <a class="back" href="index.html">← Back to Talk Tuk Tuk</a>
 
+</section>
+<section id="km-policy" lang="km" hidden>
+<h1>គោលការណ៍សងប្រាក់វិញ</h1>
+<p>នៅ Talk Tuk Tuk យើងចង់ឱ្យអតិថិជនគ្រប់រូបរីករាយនឹងការរៀនភាសា។</p>
+<h2>1. សាកល្បងមុនពេលទិញ</h2>
+<p>Talk Tuk Tuk ផ្តល់វីដេអូឃ្លាចំនួន ៥០ និងតេស្តអនុវត្តដោយឥតគិតថ្លៃ ដើម្បីឱ្យអ្នកអាចសាកល្បងកម្មវិធីមុនពេលទិញកញ្ចប់ពិសេស។</p>
+<h2>2. ការទិញកញ្ចប់ពិសេស</h2>
+<p>Talk Tuk Tuk ផ្តល់កញ្ចប់ពិសេសពីរប្រភេទ៖</p>
+<p><strong>កញ្ចប់ពិសេសសម្រាប់ម្នាក់ – $4.99 USD</strong><br>សិទ្ធិប្រើប្រាស់ពេញមួយអាយុកាលសេវាកម្ម លើឧបករណ៍ ឬកម្មវិធីរុករកដែលបានចុះឈ្មោះមួយ។</p>
+<p><strong>កញ្ចប់ពិសេសសម្រាប់ពីរនាក់ – $7.99 USD</strong><br>សិទ្ធិប្រើប្រាស់ពេញមួយអាយុកាលសេវាកម្ម លើឧបករណ៍ ឬកម្មវិធីរុករកដែលបានចុះឈ្មោះពីរ។</p>
+<p>កញ្ចប់ទាំងពីរតម្រូវឱ្យបង់ប្រាក់តែម្តង សម្រាប់ពេញមួយអាយុកាលនៃសេវាកម្ម Talk Tuk Tuk។ មិនមានការជាវ ឬការគិតថ្លៃជាប្រចាំឡើយ។</p>
+<h2>3. សំណើសុំសងប្រាក់វិញ</h2>
+<p>ប្រសិនបើអ្នកជួបបញ្ហាក្នុងការទិញកញ្ចប់ពិសេស សូមទាក់ទងយើង។ យើងនឹងពិនិត្យសំណើរបស់អ្នក និងខិតខំដោះស្រាយបញ្ហាដោយយុត្តិធម៌។</p>
+<p>ការសងប្រាក់វិញអាចធ្វើទៅបានក្នុងករណីដូចជា៖</p>
+<ul style="font-size:16px;line-height:1.9;">
+<li>ការបង់ប្រាក់ស្ទួន ឬមិនត្រឹមត្រូវ។</li>
+<li>បានបង់ប្រាក់រួច ប៉ុន្តែមិនទទួលបានសិទ្ធិប្រើកញ្ចប់ពិសេស។</li>
+<li>បញ្ហាបច្ចេកទេសដែលរារាំងការប្រើប្រាស់ និងមិនអាចដោះស្រាយបាន។</li>
+<li>ករណីផ្សេងទៀតដែលច្បាប់ជាធរមានតម្រូវឱ្យសងប្រាក់វិញ។</li>
+</ul>
+<h2>4. របៀបស្នើសុំសងប្រាក់វិញ</h2>
+<p>សូមផ្ញើអ៊ីមែលមកយើង ដោយភ្ជាប់លេខយោងការទិញ កាលបរិច្ឆេទប្រហាក់ប្រហែលនៃការទិញ និងការពិពណ៌នាអំពីបញ្ហា។</p>
+<p>សូមកុំផ្ញើព័ត៌មានលម្អិតទាំងអស់នៃកាតទូទាត់ប្រាក់ ឬលេខកូដស្តារសិទ្ធិរបស់អ្នក។</p>
+<h2>5. ដំណើរការសងប្រាក់វិញ</h2>
+<p>ប្រាក់ដែលត្រូវបានអនុម័តឱ្យសងវិញ ជាធម្មតានឹងត្រូវបង្វិលតាមវិធីទូទាត់ដើម។ រយៈពេលដំណើរការអាចខុសគ្នាអាស្រ័យលើអ្នកផ្តល់សេវាទូទាត់ និងធនាគាររបស់អ្នក។</p>
+<h2>6. សិទ្ធិប្រើកញ្ចប់ពិសេសបន្ទាប់ពីការសងប្រាក់វិញ</h2>
+<p>នៅពេលការសងប្រាក់វិញបានបញ្ចប់ អាជ្ញាបណ្ណកញ្ចប់ពិសេស និងលេខកូដស្តារសិទ្ធិដែលពាក់ព័ន្ធនឹងត្រូវបានបិទ។</p>
+<p>សម្រាប់កញ្ចប់ពិសេសម្នាក់ សិទ្ធិប្រើប្រាស់នឹងត្រូវលុបចោលលើឧបករណ៍ដែលបានចុះឈ្មោះ។ សម្រាប់កញ្ចប់ពិសេសពីរនាក់ សិទ្ធិប្រើប្រាស់នឹងត្រូវលុបចោលលើឧបករណ៍ទាំងពីរដែលបានចុះឈ្មោះ។</p>
+<p>ឧបករណ៍ត្រូវភ្ជាប់អ៊ីនធឺណិតឡើងវិញ ដើម្បីឱ្យកម្មវិធីផ្ទៀងផ្ទាត់ការលុបចោលសិទ្ធិ។</p>
+<p>អ្នកអាចបន្តប្រើវីដេអូឃ្លាឥតគិតថ្លៃចំនួន ៥០ និងតេស្តអនុវត្តដោយមិនចាំបាច់បង់ប្រាក់។</p>
+<h2>7. ការទិញតាមហាងកម្មវិធី</h2>
+<p>ការទិញតាមហាងកម្មវិធីអាចស្ថិតក្រោមនីតិវិធី និងគោលការណ៍សងប្រាក់វិញរបស់ហាងនោះ។</p>
+<h2>8. សិទ្ធិអ្នកប្រើប្រាស់</h2>
+<p>គ្មានចំណុចណាមួយក្នុងគោលការណ៍នេះកំណត់សិទ្ធិអ្នកប្រើប្រាស់របស់អ្នកដែលច្បាប់ជាធរមានបានកំណត់ឡើយ។</p>
+<h2>9. ទាក់ទងយើង</h2>
+<p>សម្រាប់សំណើសុំសងប្រាក់វិញ ឬជំនួយទាក់ទងនឹងការទិញ សូមទាក់ទង៖</p>
+<p><a href="mailto:talktuktukkh@gmail.com">talktuktukkh@gmail.com</a></p>
+<a class="back" href="index.html">← ត្រឡប់ទៅ Talk Tuk Tuk</a>
+</section>
 </div>
+<script>
+function setPolicyLanguage(lang) {
+  var km = lang === 'km';
+  document.getElementById('en-policy').hidden = km;
+  document.getElementById('km-policy').hidden = !km;
+  document.getElementById('en-btn').setAttribute('aria-pressed', String(!km));
+  document.getElementById('km-btn').setAttribute('aria-pressed', String(km));
+  document.documentElement.lang = km ? 'km' : 'en';
+  document.title = (km ? 'គោលការណ៍សងប្រាក់វិញ' : 'Refund Policy') + ' | Talk Tuk Tuk';
+}
+setPolicyLanguage(new URLSearchParams(location.search).get('lang') === 'km' ? 'km' : 'en');
+</script>
 </body>
 </html>
