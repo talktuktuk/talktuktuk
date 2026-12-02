@@ -3594,6 +3594,11 @@ function showScore() {
 }
 
 document.getElementById('quiz-score-label').textContent = label;
+  document.querySelector('#quiz-score button[onclick="restartQuiz()"]').textContent =
+  window.learningLang === 'english' ? 'សាកល្បងម្តងទៀត!' : 'Try Again!';
+
+document.querySelector('#quiz-score button[onclick="showMain(\'quiz\')"]').textContent =
+  window.learningLang === 'english' ? 'ប្តូរប្រភេទ' : 'Change Category';
   document.getElementById('quiz-progress-bar').style.width = '100%';
 }
 
