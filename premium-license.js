@@ -78,10 +78,16 @@ const PremiumLicense = {
 
   verifyCode: async function(accessCode) {
 
+    const isEnglish = window.learningLang === 'english';
+    const t = (en, km) => isEnglish ? km : en;
+
     if (!accessCode) {
       return {
         success: false,
-        message: 'Please enter your access code.'
+        message: t(
+          'Please enter your access code.',
+          'សូមបញ្ចូលលេខកូដចូលប្រើរបស់អ្នក។'
+        )
       };
     }
 
@@ -105,7 +111,10 @@ const PremiumLicense = {
 
         return {
           success: false,
-          message: 'Unable to check your access code. Please try again.'
+          message: t(
+            'Unable to check your access code. Please try again.',
+            'មិនអាចពិនិត្យលេខកូដចូលប្រើរបស់អ្នកបានទេ។ សូមព្យាយាមម្តងទៀត។'
+          )
         };
       }
 
@@ -113,7 +122,10 @@ const PremiumLicense = {
 
         return {
           success: false,
-          message: 'Invalid access code.'
+          message: t(
+            'Invalid access code.',
+            'លេខកូដចូលប្រើមិនត្រឹមត្រូវ។'
+          )
         };
       }
 
@@ -131,7 +143,10 @@ const PremiumLicense = {
 
       return {
         success: true,
-        message: 'Premium unlocked successfully!'
+        message: t(
+          'Premium unlocked successfully!',
+          'បានដោះសោឃ្លាពិសេសដោយជោគជ័យ!'
+        )
       };
 
     } catch (err) {
@@ -140,11 +155,13 @@ const PremiumLicense = {
 
       return {
         success: false,
-        message: 'Something went wrong. Please try again.'
+        message: t(
+          'Something went wrong. Please try again.',
+          'មានបញ្ហាកើតឡើង។ សូមព្យាយាមម្តងទៀត។'
+        )
       };
     }
   },
-
   restoreWithRecoveryCode: async function(recoveryCode) {
 
     const code = this.normalizeRecoveryCode(recoveryCode);
