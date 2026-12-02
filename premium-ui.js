@@ -213,6 +213,9 @@ const PremiumUI = {
 
   showPaymentSuccess: function(recoveryCode, onStart, preview = false) {
 
+    const isEnglish = window.learningLang === 'english';
+    const t = (en, km) => isEnglish ? km : en;
+
     const code = PremiumLicense.normalizeRecoveryCode(recoveryCode);
 
     if (!/^[ABCDEFGHJKLMNPQRSTUVWXYZ23456789]{12}$/.test(code)) {
@@ -236,32 +239,32 @@ const PremiumUI = {
     content.innerHTML = `
       <img src="NEW_TTT_LOGO.png" alt="Talk Tuk Tuk" style="width:85px;height:85px;object-fit:contain;">
 
-      <p data-preview hidden style="color:#a35b00;font-weight:bold;">TEST PREVIEW — No payment taken</p>
+      <p data-preview hidden style="color:#a35b00;font-weight:bold;">${t('TEST PREVIEW — No payment taken', 'ការសាកល្បង — មិនមានការទូទាត់ប្រាក់ទេ')}</p>
 
-      <h2 style="color:#174B32;">✓ Payment Successful!</h2>
+      <h2 style="color:#174B32;">${t('✓ Payment Successful!', '✓ ការទូទាត់ប្រាក់បានជោគជ័យ!')}</h2>
 
-      <strong>Welcome to Talk Tuk Tuk Premium</strong>
+      <strong>${t('Welcome to Talk Tuk Tuk Premium', 'សូមស្វាគមន៍មកកាន់ Talk Tuk Tuk ពិសេស')}</strong>
 
-      <p>Lifetime access to all 250 phrases, interactive quizzes and offline learning.</p>
+      <p>${t('Lifetime access to all 250 phrases, interactive quizzes and offline learning.', 'ប្រើប្រាស់ឃ្លាទាំង ២៥០ តេស្ត និងការរៀនដោយគ្មានអ៊ីនធឺណិតបានមួយជីវិត។')}</p>
 
-      <strong>Your Personal Recovery Code</strong>
+      <strong>${t('Your Personal Recovery Code', 'លេខកូដស្ដារសិទ្ធិផ្ទាល់ខ្លួនរបស់អ្នក')}</strong>
 
-      <input data-code readonly aria-label="Your recovery code" style="width:100%;box-sizing:border-box;text-align:center;font-size:24px;font-weight:bold;padding:12px;margin:10px 0;border:1px solid #ccc;border-radius:10px;">
+      <input data-code readonly aria-label="${t('Your recovery code', 'លេខកូដស្ដារសិទ្ធិរបស់អ្នក')}" style="width:100%;box-sizing:border-box;text-align:center;font-size:24px;font-weight:bold;padding:12px;margin:10px 0;border:1px solid #ccc;border-radius:10px;">
 
-      <button type="button" data-copy style="width:100%;padding:12px;background:#FFD600;color:#333;border:0;border-radius:20px;margin-bottom:8px;">Copy Recovery Code</button>
+      <button type="button" data-copy style="width:100%;padding:12px;background:#FFD600;color:#333;border:0;border-radius:20px;margin-bottom:8px;">${t('Copy Recovery Code', 'ចម្លងលេខកូដស្ដារសិទ្ធិ')}</button>
 
-      <button type="button" data-save style="width:100%;padding:12px;background:#eee;color:#333;border:0;border-radius:20px;">Save Recovery Code</button>
+      <button type="button" data-save style="width:100%;padding:12px;background:#eee;color:#333;border:0;border-radius:20px;">${t('Save Recovery Code', 'រក្សាទុកលេខកូដស្ដារសិទ្ធិ')}</button>
 
-      <p style="font-size:14px;">Keep this code private and safe. You will need it to restore Premium or activate devices within your purchased package. You can replace an old device for free.</p>
+      <p style="font-size:14px;">${t('Keep this code private and safe. You will need it to restore Premium or activate devices within your purchased package. You can replace an old device for free.', 'សូមរក្សាលេខកូដនេះជាសម្ងាត់ និងមានសុវត្ថិភាព។ អ្នកត្រូវការលេខកូដនេះដើម្បីស្ដារសិទ្ធិពិសេស ឬបើកសិទ្ធិប្រើប្រាស់លើឧបករណ៍តាមកញ្ចប់ដែលអ្នកបានទិញ។ អ្នកអាចប្តូរឧបករណ៍ចាស់ដោយឥតគិតថ្លៃ។')}</p>
 
       <label style="display:flex;align-items:center;gap:8px;text-align:left;">
         <input type="checkbox" data-confirm>
-        I have saved my recovery code
+        ${t('I have saved my recovery code', 'ខ្ញុំបានរក្សាទុកលេខកូដស្ដារសិទ្ធិរបស់ខ្ញុំហើយ')}
       </label>
 
       <div role="status" style="font-size:13px;margin:8px 0;"></div>
 
-      <button type="button" data-start disabled style="width:100%;padding:14px;background:#174B32;color:white;border:0;border-radius:20px;opacity:.5;">Start Learning</button>`;
+      <button type="button" data-start disabled style="width:100%;padding:14px;background:#174B32;color:white;border:0;border-radius:20px;opacity:.5;">${t('Start Learning', 'ចាប់ផ្តើមរៀន')}</button>`;
 
     overlay.appendChild(content);
     document.body.appendChild(overlay);
@@ -279,22 +282,37 @@ const PremiumUI = {
 
       try {
         await navigator.clipboard.writeText(code);
-        status.textContent = 'Recovery code copied.';
+        status.textContent = t(
+          'Recovery code copied.',
+          'បានចម្លងលេខកូដស្ដារសិទ្ធិរួចហើយ។'
+        );
       } catch {
         field.focus();
         field.select();
-        status.textContent = 'Select and copy the recovery code manually.';
+        status.textContent = t(
+          'Select and copy the recovery code manually.',
+          'សូមជ្រើសរើស និងចម្លងលេខកូដស្ដារសិទ្ធិដោយខ្លួនឯង។'
+        );
       }
     };
 
     content.querySelector('[data-save]').onclick = function() {
 
       const blob = new Blob([
-        (preview ? 'TEST PREVIEW — Not a valid purchase\n' : '') +
-        'Talk Tuk Tuk Premium\nRecovery code: ' +
+        (preview ? t(
+          'TEST PREVIEW — Not a valid purchase\n',
+          'ការសាកល្បង — មិនមែនជាការទិញពិតប្រាកដទេ\n'
+        ) : '') +
+        t(
+          'Talk Tuk Tuk Premium\nRecovery code: ',
+          'Talk Tuk Tuk ពិសេស\nលេខកូដស្ដារសិទ្ធិ: '
+        ) +
         code +
-        '\nKeep this code private and safe.\n'
-      ], {type:'text/plain'});
+        t(
+          '\nKeep this code private and safe.\n',
+          '\nសូមរក្សាលេខកូដនេះជាសម្ងាត់ និងមានសុវត្ថិភាព។\n'
+        )
+      ], {type:'text/plain;charset=utf-8'});
 
       const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
@@ -308,7 +326,10 @@ const PremiumUI = {
 
       setTimeout(() => URL.revokeObjectURL(url), 30000);
 
-      status.textContent = 'Check your downloads for the recovery code file.';
+      status.textContent = t(
+        'Check your downloads for the recovery code file.',
+        'សូមពិនិត្យឯកសារដែលបានទាញយក ដើម្បីរកលេខកូដស្ដារសិទ្ធិ។'
+      );
     };
 
     confirmSaved.onchange = function() {
@@ -335,13 +356,15 @@ const PremiumUI = {
 
       } catch {
 
-        status.textContent = 'Unable to finish activation. Please try again.';
+        status.textContent = t(
+          'Unable to finish activation. Please try again.',
+          'មិនអាចបញ្ចប់ការបើកសិទ្ធិប្រើប្រាស់បានទេ។ សូមព្យាយាមម្តងទៀត។'
+        );
         confirmSaved.disabled = false;
         start.disabled = false;
       }
     };
   },
-
   // PREMIUM PACKAGE SELECTION
 
   showPaymentPrompt: function() {
