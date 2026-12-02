@@ -2132,7 +2132,10 @@ function setLang(lang) {
     subtitle.textContent = isEnglish
       ? title.dataset.english
       : title.dataset.khmer;
-
+title.style.fontWeight = '900';
+title.style.fontFamily = isEnglish
+  ? 'Arial, sans-serif'
+  : 'Fredoka One, cursive';
     subtitle.style.color = '#555';
     subtitle.style.fontSize = '13px';
   });
