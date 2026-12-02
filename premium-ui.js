@@ -255,6 +255,8 @@ const PremiumUI = {
 
       <button type="button" data-save style="width:100%;padding:12px;background:#eee;color:#333;border:0;border-radius:20px;">${t('Save Recovery Code', 'រក្សាទុកលេខកូដស្ដារសិទ្ធិ')}</button>
 
+<div role="status" style="font-size:13px;margin:8px 0;"></div>
+
       <p style="font-size:14px;">${t('Keep this code private and safe. You will need it to restore Premium or activate devices within your purchased package. You can replace an old device for free.', 'សូមរក្សាលេខកូដនេះជាសម្ងាត់ និងមានសុវត្ថិភាព។ អ្នកត្រូវការលេខកូដនេះដើម្បីស្ដារសិទ្ធិពិសេស ឬបើកសិទ្ធិប្រើប្រាស់លើឧបករណ៍តាមកញ្ចប់ដែលអ្នកបានទិញ។ អ្នកអាចប្តូរឧបករណ៍ចាស់ដោយឥតគិតថ្លៃ។')}</p>
 
       <label style="display:flex;align-items:center;gap:8px;text-align:left;">
