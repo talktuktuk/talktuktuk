@@ -529,6 +529,9 @@ const PremiumUI = {
 
   showAccessCodeBox: function() {
 
+    const isEnglish = window.learningLang === 'english';
+    const t = (en, km) => isEnglish ? km : en;
+
     const existing = document.querySelector('#ttt-premium-overlay');
 
     if (existing) {
@@ -568,17 +571,17 @@ const PremiumUI = {
       <div style="font-size:48px;margin-bottom:10px;">🔑</div>
 
       <div style="font-family:Fredoka One,cursive;font-size:24px;color:#1565C0;margin-bottom:10px;">
-        Enter Your Access Code
+        ${t('Enter Your Access Code', 'បញ្ចូលលេខកូដចូលប្រើរបស់អ្នក')}
       </div>
 
       <div style="font-size:14px;color:#666;margin-bottom:18px;">
-        Enter your tester access code. For a paid Premium purchase, use your recovery code.
+        ${t('Enter your tester access code. For a paid Premium purchase, use your recovery code.', 'បញ្ចូលលេខកូដសម្រាប់អ្នកសាកល្បង។ ប្រសិនបើអ្នកបានទិញកញ្ចប់ពិសេស សូមប្រើលេខកូដស្ដារសិទ្ធិរបស់អ្នក។')}
       </div>
 
       <input
         id="ttt-premium-code"
         type="text"
-        placeholder="Enter access code"
+        placeholder="${t('Enter access code', 'បញ្ចូលលេខកូដចូលប្រើ')}"
         autocomplete="off"
         style="width:100%;box-sizing:border-box;padding:14px;border:2px solid #ddd;border-radius:12px;font-size:16px;text-align:center;margin-bottom:12px;"
       >
@@ -590,14 +593,14 @@ const PremiumUI = {
         onclick="PremiumUI.verifyAccessCode()"
         style="width:100%;background:linear-gradient(135deg,#FFD700,#FFA500);color:white;border:none;border-radius:30px;padding:14px;font-family:Fredoka One,cursive;font-size:17px;font-weight:700;cursor:pointer;margin-bottom:10px;"
       >
-        🔓 Unlock Premium
+        ${t('🔓 Unlock Premium', '🔓 ដោះសោឃ្លាពិសេស')}
       </button>
 
       <button
         onclick="this.parentElement.parentElement.remove()"
         style="width:100%;background:#eee;color:#333;border:none;border-radius:30px;padding:12px;font-size:14px;cursor:pointer;"
       >
-        Cancel
+        ${t('Cancel', 'បោះបង់')}
       </button>
     `;
 
@@ -617,6 +620,9 @@ const PremiumUI = {
 
   verifyAccessCode: async function() {
 
+    const isEnglish = window.learningLang === 'english';
+    const t = (en, km) => isEnglish ? km : en;
+
     const input = document.getElementById('ttt-premium-code');
     const message = document.getElementById('ttt-premium-message');
     const button = document.getElementById('ttt-premium-verify');
@@ -629,21 +635,29 @@ const PremiumUI = {
 
     if (!code) {
 
-      message.textContent = 'Please enter your access code.';
+      message.textContent = t(
+        'Please enter your access code.',
+        'សូមបញ្ចូលលេខកូដចូលប្រើរបស់អ្នក។'
+      );
+
       message.style.color = '#d32f2f';
 
       return;
     }
 
     button.disabled = true;
-    button.textContent = 'Checking...';
+    button.textContent = t('Checking...', 'កំពុងពិនិត្យ...');
     message.textContent = '';
 
     const result = await PremiumLicense.verifyCode(code);
 
     if (result.success) {
 
-      message.textContent = '✅ Premium unlocked successfully!';
+      message.textContent = t(
+        '✅ Premium unlocked successfully!',
+        '✅ បានដោះសោឃ្លាពិសេសដោយជោគជ័យ!'
+      );
+
       message.style.color = '#2e7d32';
 
       setTimeout(function() {
@@ -656,10 +670,12 @@ const PremiumUI = {
       message.style.color = '#d32f2f';
 
       button.disabled = false;
-      button.textContent = '🔓 Unlock Premium';
+      button.textContent = t(
+        '🔓 Unlock Premium',
+        '🔓 ដោះសោឃ្លាពិសេស'
+      );
     }
   },
-
   // CHECK PREMIUM ACCESS
 
   checkPhraseAccess: function(phraseId) {
