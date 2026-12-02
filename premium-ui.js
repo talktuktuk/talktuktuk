@@ -368,7 +368,10 @@ const PremiumUI = {
   },
   // PREMIUM PACKAGE SELECTION
 
-  showPaymentPrompt: function() {
+   showPaymentPrompt: function() {
+
+    const isEnglish = window.learningLang === 'english';
+    const t = (en, km) => isEnglish ? km : en;
 
     const existing = document.getElementById('ttt-premium-overlay');
     if (existing) existing.remove();
@@ -383,24 +386,24 @@ const PremiumUI = {
     content.innerHTML = `
       <img src="NEW_TTT_LOGO.png" alt="Talk Tuk Tuk" style="width:85px;height:85px;object-fit:contain;border-radius:50%;">
 
-      <h2 style="font-family:Fredoka One,cursive;color:#1565C0;margin:8px 0;">Unlock Premium</h2>
+      <h2 style="font-family:Fredoka One,cursive;color:#1565C0;margin:8px 0;">${t('Unlock Premium', 'ដោះសោឃ្លាពិសេស')}</h2>
 
-      <div style="font-size:16px;font-weight:bold;">200 additional video phrases</div>
+      <div style="font-size:16px;font-weight:bold;">${t('200 additional video phrases', 'វីដេអូឃ្លាបន្ថែម ២០០ ឃ្លា')}</div>
 
-      <p style="font-size:13px;">Choose your Premium package</p>
+      <p style="font-size:13px;">${t('Choose your Premium package', 'ជ្រើសរើសកញ្ចប់ពិសេសរបស់អ្នក')}</p>
 
       <label data-plan-card="individual" style="display:block;border:2px solid #174B32;background:#f0f8f2;border-radius:14px;padding:14px;margin:10px 0;text-align:left;cursor:pointer;">
 
         <input type="radio" name="ttt-plan" value="individual" checked>
 
-        <strong style="color:#174B32;">Premium Individual</strong>
+        <strong style="color:#174B32;">${t('Premium Individual', 'កញ្ចប់ពិសេសម្នាក់')}</strong>
 
         <span style="float:right;font-size:22px;font-weight:bold;color:#1565C0;">$4.99</span>
 
         <div style="font-size:14px;margin:8px 0 0 24px;">
-          1 device<br>
-          All 250 phrases<br>
-          Lifetime access
+          ${t('1 device', '១ ឧបករណ៍')}<br>
+          ${t('All 250 phrases', 'ឃ្លាទាំង ២៥០')}<br>
+          ${t('Lifetime access', 'ប្រើបានមួយជីវិត')}
         </div>
 
       </label>
@@ -409,66 +412,71 @@ const PremiumUI = {
 
         <input type="radio" name="ttt-plan" value="duo">
 
-        <strong style="color:#174B32;">Premium Duo</strong>
+        <strong style="color:#174B32;">${t('Premium Duo', 'កញ្ចប់ពិសេសពីរនាក់')}</strong>
 
         <span style="float:right;font-size:22px;font-weight:bold;color:#1565C0;">$7.99</span>
 
         <div style="font-size:14px;margin:8px 0 0 24px;">
-          Any 2 supported devices<br>
-All 250 phrases<br>
-Lifetime access<br>
-<strong style="color:#174B32;">Save $1.99 compared with two Individual plans</strong><br>
-Share with a partner or friend, or learn across your own mobile, laptop or tablet.
+          ${t('Any 2 supported devices', 'ឧបករណ៍ដែលអាចប្រើកម្មវិធីនេះបានចំនួន ២')}<br>
+          ${t('All 250 phrases', 'ឃ្លាទាំង ២៥០')}<br>
+          ${t('Lifetime access', 'ប្រើបានមួយជីវិត')}<br>
+
+          <strong style="color:#174B32;">${t('Save $1.99 compared with two Individual plans', 'សន្សំបាន $1.99 បើធៀបនឹងការទិញកញ្ចប់ម្នាក់ចំនួនពីរ')}</strong><br>
+
+          ${t('Share with a partner or friend, or learn across your own mobile, laptop or tablet.', 'ចែករំលែកជាមួយដៃគូ ឬមិត្តភក្តិ ឬរៀនតាមទូរស័ព្ទ កុំព្យូទ័រ ឬថេប្លេតរបស់អ្នក។')}
         </div>
 
       </label>
 
       <div style="font-size:13px;line-height:1.7;margin:12px 0;">
-        ✓ Interactive quizzes<br>
-        ✓ Offline learning<br>
-        ✓ Free device replacement<br>
-        ✓ No subscriptions or advertisements
+        ✓ ${t('Interactive quizzes', 'តេស្តអន្តរកម្ម')}<br>
+        ✓ ${t('Offline learning', 'រៀនដោយគ្មានអ៊ីនធឺណិត')}<br>
+        ✓ ${t('Free device replacement', 'ប្តូរឧបករណ៍ដោយឥតគិតថ្លៃ')}<br>
+        ✓ ${t('No subscriptions or advertisements', 'គ្មានការបង់ប្រចាំខែ ឬការផ្សាយពាណិជ្ជកម្ម')}
       </div>
 
-      <div style="font-size:12px;margin-bottom:15px;">USD · One-time payment · Lifetime access</div>
+      <div style="font-size:12px;margin-bottom:15px;">${t('USD · One-time payment · Lifetime access', 'ដុល្លារអាមេរិក · បង់តែម្តង · ប្រើបានមួយជីវិត')}</div>
 
       <div style="border:1px solid #ddd;border-radius:12px;padding:12px;text-align:left;font-size:13px;">
 
-        <strong>Stay connected with Talk Tuk Tuk</strong>
+        <strong>${t('Stay connected with Talk Tuk Tuk', 'រក្សាទំនាក់ទំនងជាមួយ Talk Tuk Tuk')}</strong>
 
-        <p style="margin:6px 0 10px;">Be the first to hear about new phrases, app updates and exciting new features.</p>
+        <p style="margin:6px 0 10px;">${t('Be the first to hear about new phrases, app updates and exciting new features.', 'ទទួលព័ត៌មានមុនគេអំពីឃ្លាថ្មីៗ ការធ្វើបច្ចុប្បន្នភាពកម្មវិធី និងមុខងារថ្មីៗ។')}</p>
 
-        <input id="ttt-purchase-email" type="email" autocomplete="email" aria-label="Email address (optional)" placeholder="Enter your email address (optional)" style="width:100%;box-sizing:border-box;padding:10px;border:1px solid #ccc;border-radius:8px;font-size:16px;">
+        <input id="ttt-purchase-email" type="email" autocomplete="email" aria-label="${t('Email address (optional)', 'អាសយដ្ឋានអ៊ីមែល (មិនចាំបាច់)')}" placeholder="${t('Enter your email address (optional)', 'បញ្ចូលអ៊ីមែលរបស់អ្នក (មិនចាំបាច់)')}" style="width:100%;box-sizing:border-box;padding:10px;border:1px solid #ccc;border-radius:8px;font-size:16px;">
 
         <label style="display:flex;align-items:flex-start;gap:8px;margin-top:10px;">
           <input id="ttt-marketing-consent" type="checkbox" style="width:18px;height:18px;flex-shrink:0;">
-          I'd like to receive email updates.
+          ${t("I'd like to receive email updates.", 'ខ្ញុំចង់ទទួលព័ត៌មានថ្មីៗតាមអ៊ីមែល។')}
         </label>
 
-        <div style="font-size:12px;color:#666;margin-top:6px;">No spam. Unsubscribe at any time.</div>
+        <div style="font-size:12px;color:#666;margin-top:6px;">${t('No spam. Unsubscribe at any time.', 'គ្មានអ៊ីមែលរំខាន។ អាចឈប់ទទួលព័ត៌មានបានគ្រប់ពេល។')}</div>
 
       </div>
 
-      <button type="button" id="ttt-buy-premium" style="width:100%;background:#FFD600;color:#1a1a2e;border:0;border-radius:30px;padding:14px;font-family:Fredoka One,cursive;font-size:18px;cursor:pointer;margin-top:14px;">Proceed to Payment – $4.99</button>
+      <button type="button" id="ttt-buy-premium" style="width:100%;background:#FFD600;color:#1a1a2e;border:0;border-radius:30px;padding:14px;font-family:Fredoka One,cursive;font-size:18px;cursor:pointer;margin-top:14px;">${t('Proceed to Payment', 'បន្តទៅការទូទាត់ប្រាក់')} – $4.99</button>
 
-      <div id="ttt-purchase-message" role="status" style="font-size:13px;color:#555;margin-top:8px;">Payments coming soon</div>
+      <div id="ttt-purchase-message" role="status" style="font-size:13px;color:#555;margin-top:8px;">${t('Payments coming soon', 'ការទូទាត់ប្រាក់នឹងមានក្នុងពេលឆាប់ៗនេះ')}</div>
 
       <div style="text-align:center;font-size:11px;line-height:1.8;margin:12px 0;">
 
-        <a href="privacy.html" target="_blank" rel="noopener" style="color:#1565C0;">Privacy Policy</a>
+        <a href="privacy.html" target="_blank" rel="noopener" style="color:#1565C0;">${t('Privacy Policy', 'គោលការណ៍ឯកជនភាព')}</a>
 
         <span style="color:#999;"> | </span>
 
-        <a href="terms.html" target="_blank" rel="noopener" style="color:#1565C0;">Terms &amp; Conditions</a>
+        <a href="terms.html" target="_blank" rel="noopener" style="color:#1565C0;">${t('Terms & Conditions', 'លក្ខខណ្ឌប្រើប្រាស់')}</a>
 
         <span style="color:#999;"> | </span>
 
-        <a href="refund.html" target="_blank" rel="noopener" style="color:#1565C0;">Refund Policy</a>
+        <a href="refund.html" target="_blank" rel="noopener" style="color:#1565C0;">${t('Refund Policy', 'គោលការណ៍សងប្រាក់វិញ')}</a>
 
       </div>
-<button type="button" onclick="PremiumUI.showManageDevices()" style="width:100%;background:none;border:0;color:#1565C0;padding:10px;cursor:pointer;">Restore Premium / Manage My Devices</button>
-<button type="button" onclick="PremiumUI.showAccessCodeBox()" style="width:100%;background:none;border:0;color:#1565C0;padding:10px;cursor:pointer;">Beta Tester Access</button>
-      <button type="button" onclick="this.parentElement.parentElement.remove()" style="width:100%;background:#eee;color:#333;border:0;border-radius:30px;padding:12px;cursor:pointer;">Cancel</button>
+
+      <button type="button" onclick="PremiumUI.showManageDevices()" style="width:100%;background:none;border:0;color:#1565C0;padding:10px;cursor:pointer;">${t('Restore Premium / Manage My Devices', 'ស្ដារសិទ្ធិពិសេស / គ្រប់គ្រងឧបករណ៍របស់ខ្ញុំ')}</button>
+
+      <button type="button" onclick="PremiumUI.showAccessCodeBox()" style="width:100%;background:none;border:0;color:#1565C0;padding:10px;cursor:pointer;">${t('Beta Tester Access', 'សិទ្ធិចូលប្រើសម្រាប់អ្នកសាកល្បង')}</button>
+
+      <button type="button" onclick="this.parentElement.parentElement.remove()" style="width:100%;background:#eee;color:#333;border:0;border-radius:30px;padding:12px;cursor:pointer;">${t('Cancel', 'បោះបង់')}</button>
     `;
 
     let selectedPlan = 'individual';
@@ -484,7 +492,7 @@ Share with a partner or friend, or learn across your own mobile, laptop or table
 
         const plan = PremiumLicense.plans[selectedPlan];
 
-        buyButton.textContent = 'Proceed to Payment – ' + plan.price;
+        buyButton.textContent = t('Proceed to Payment', 'បន្តទៅការទូទាត់ប្រាក់') + ' – ' + plan.price;
 
         content.querySelectorAll('[data-plan-card]').forEach(card => {
 
@@ -495,7 +503,7 @@ Share with a partner or friend, or learn across your own mobile, laptop or table
 
         });
 
-        message.textContent = 'Payments coming soon';
+        message.textContent = t('Payments coming soon', 'ការទូទាត់ប្រាក់នឹងមានក្នុងពេលឆាប់ៗនេះ');
       };
     });
 
@@ -503,7 +511,10 @@ Share with a partner or friend, or learn across your own mobile, laptop or table
 
       // Payments remain disabled until ABA PayWay is connected.
 
-      message.textContent = 'Payments are not yet available. No payment has been taken.';
+      message.textContent = t(
+        'Payments are not yet available. No payment has been taken.',
+        'មិនទាន់អាចទូទាត់ប្រាក់បាននៅឡើយទេ។ មិនមានការកាត់ប្រាក់ពីអ្នកទេ។'
+      );
     };
 
     overlay.appendChild(content);
@@ -514,7 +525,6 @@ Share with a partner or friend, or learn across your own mobile, laptop or table
 
     document.body.appendChild(overlay);
   },
-
   // TESTER ACCESS CODE
 
   showAccessCodeBox: function() {
