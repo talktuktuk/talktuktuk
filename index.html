@@ -1041,9 +1041,10 @@ if (topics.length > 1) {
 
     div.className = 'song-item';
 
-    var khmerText = p.khmer
-      ? '<div style="font-size:12px;color:var(--muted);margin-top:2px;font-family:Khmer,sans-serif;">' + p.khmer + '</div>'
-      : '';
+    var isEnglish = window.learningLang === 'english';
+var mainText = isEnglish ? p.khmer : p.english;
+var subText = isEnglish ? p.english : p.khmer;
+var titleFont = isEnglish ? 'Arial,sans-serif' : 'Fredoka One,cursive';
 
     div.innerHTML = `
       <div class="song-item-header">
