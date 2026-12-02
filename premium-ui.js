@@ -262,7 +262,6 @@ const PremiumUI = {
         ${t('I have saved my recovery code', 'ខ្ញុំបានរក្សាទុកលេខកូដស្ដារសិទ្ធិរបស់ខ្ញុំហើយ')}
       </label>
 
-      <div role="status" style="font-size:13px;margin:8px 0;"></div>
 
       <button type="button" data-start disabled style="width:100%;padding:14px;background:#174B32;color:white;border:0;border-radius:20px;opacity:.5;">${t('Start Learning', 'ចាប់ផ្តើមរៀន')}</button>`;
 
