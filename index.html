@@ -928,9 +928,10 @@ var query = rawQuery.length === 1
 
   var count = 0;
 
-  Object.keys(premiumPhrases).forEach(function(cat) {
+  var allSearchPhrases = Object.values(phrases).flat()
+  .concat(Object.values(premiumPhrases).flat());
 
-    premiumPhrases[cat].forEach(function(p) {
+  allSearchPhrases.forEach(function(p) {
 
      var searchable = normalizeSearch([
   p.english,
