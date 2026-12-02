@@ -162,7 +162,10 @@ const PremiumLicense = {
       };
     }
   },
-  restoreWithRecoveryCode: async function(recoveryCode) {
+ restoreWithRecoveryCode: async function(recoveryCode) {
+
+    const isEnglish = window.learningLang === 'english';
+    const t = (en, km) => isEnglish ? km : en;
 
     const code = this.normalizeRecoveryCode(recoveryCode);
 
@@ -170,7 +173,10 @@ const PremiumLicense = {
 
       return {
         success: false,
-        message: 'Please enter a valid recovery code.'
+        message: t(
+          'Please enter a valid recovery code.',
+          'សូមបញ្ចូលលេខកូដស្ដារសិទ្ធិដែលត្រឹមត្រូវ។'
+        )
       };
     }
 
@@ -205,8 +211,10 @@ const PremiumLicense = {
           success: false,
           device_limit_reached: true,
           device_limit: response.device_limit,
-          message: response.message ||
-            'Your Premium device limit has been reached. Remove an old device to activate this one.'
+          message: isEnglish
+            ? 'អ្នកបានប្រើឧបករណ៍គ្រប់ចំនួនដែលកញ្ចប់ពិសេសអនុញ្ញាតហើយ។ សូមដកឧបករណ៍ចាស់មួយចេញ ដើម្បីបើកសិទ្ធិលើឧបករណ៍នេះ។'
+            : response.message ||
+              'Your Premium device limit has been reached. Remove an old device to activate this one.'
         };
       }
 
@@ -219,8 +227,10 @@ const PremiumLicense = {
 
         return {
           success: false,
-          message: response?.message ||
-            'Unable to restore Premium. Check your recovery code and internet connection.'
+          message: isEnglish
+            ? 'មិនអាចស្ដារសិទ្ធិពិសេសបានទេ។ សូមពិនិត្យលេខកូដស្ដារសិទ្ធិ និងការតភ្ជាប់អ៊ីនធឺណិតរបស់អ្នក។'
+            : response?.message ||
+              'Unable to restore Premium. Check your recovery code and internet connection.'
         };
       }
 
@@ -239,18 +249,23 @@ const PremiumLicense = {
       return {
         success: true,
         device_limit: response.device_limit,
-        message: 'Premium restored successfully!'
+        message: t(
+          'Premium restored successfully!',
+          'បានស្ដារសិទ្ធិពិសេសដោយជោគជ័យ!'
+        )
       };
 
     } catch (err) {
 
       return {
         success: false,
-        message: 'Unable to connect. Please try again.'
+        message: t(
+          'Unable to connect. Please try again.',
+          'មិនអាចតភ្ជាប់បានទេ។ សូមព្យាយាមម្តងទៀត។'
+        )
       };
     }
   },
-
  revalidateDevice: async function() {
 
     if (!this.isUnlocked() || !navigator.onLine) {
