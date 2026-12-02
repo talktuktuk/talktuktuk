@@ -732,9 +732,9 @@ function openPremiumCategories() {
   var searchBox = document.createElement('input');
 
   searchBox.type = 'search';
-  searchBox.placeholder = isEnglish
-    ? '🔍 ស្វែងរកឃ្លាជាភាសាអង់គ្លេស...'
-    : '🔍 Search Premium phrases...';
+ searchBox.placeholder = window.learningLang === 'english'
+    ? '🔍 ស្វែងរកឃ្លាទាំងអស់...'
+    : '🔍 Search all phrases...';
 
   searchBox.style.cssText =
     'width:100%;padding:14px;margin-bottom:12px;border:2px solid #FFD600;border-radius:12px;font-size:16px;box-sizing:border-box;';
