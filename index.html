@@ -3287,6 +3287,14 @@ function loadPhrases() {
 }
 async function downloadFreeOffline() {
 
+  if (navigator.storage && navigator.storage.persist) {
+    try {
+      await navigator.storage.persist();
+    } catch (error) {
+      console.warn('Persistent storage unavailable:', error);
+    }
+  }
+
   var button = document.getElementById('offline-download-btn');
   var status = document.getElementById('offline-download-status');
 
