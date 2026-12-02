@@ -2088,8 +2088,9 @@ function setLang(lang) {
     premiumArea.style.display = PremiumLicense.isUnlocked() ? 'none' : 'block';
   }
   window.learningLang = lang;
-  renderLanguageTips();
+ renderLanguageTips();
   renderQuizLanguage();
+  renderFreeCategoryLanguage();
   document.getElementById('lang-overlay').style.display = 'none';
   var flag = document.getElementById('lang-flag');
   var label = document.getElementById('lang-label');
