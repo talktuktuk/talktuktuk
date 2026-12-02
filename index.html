@@ -2211,7 +2211,12 @@ function setLang(lang) {
   }
   window.learningLang = lang;
    var isEnglish = lang === 'english';
-
+var installLabel = document.querySelector('#ttt-download-btn span');
+if (installLabel) {
+  installLabel.textContent = isEnglish
+    ? 'បន្ថែមទៅអេក្រង់ដើម'
+    : 'ADD TO HOME SCREEN';
+}
 document.querySelector('.header-sub').textContent =
   isEnglish
     ? 'រៀនភាសាអង់គ្លេសមូលដ្ឋានបានរហ័ស!'
