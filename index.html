@@ -705,6 +705,8 @@ function openPremiumCategories() {
     return;
   }
 
+  var isEnglish = window.learningLang === 'english';
+
   document.getElementById('phrases-categories').style.display = 'none';
   document.getElementById('phrases-list').style.display = 'none';
   document.getElementById('phrase-player').style.display = 'none';
@@ -713,30 +715,47 @@ function openPremiumCategories() {
   var list = document.getElementById('premium-category-list');
 
   list.innerHTML = '';
-var searchBox = document.createElement('input');
 
-searchBox.type = 'search';
-searchBox.placeholder = '🔍 Search Premium phrases...';
+  var searchBox = document.createElement('input');
 
-searchBox.style.cssText =
-  'width:100%;padding:14px;margin-bottom:12px;border:2px solid #FFD600;border-radius:12px;font-size:16px;box-sizing:border-box;';
+  searchBox.type = 'search';
+  searchBox.placeholder = isEnglish
+    ? '🔍 ស្វែងរកឃ្លាជាភាសាអង់គ្លេស...'
+    : '🔍 Search Premium phrases...';
 
-searchBox.oninput = function() {
-  searchPremiumPhrases(this.value);
-};
+  searchBox.style.cssText =
+    'width:100%;padding:14px;margin-bottom:12px;border:2px solid #FFD600;border-radius:12px;font-size:16px;box-sizing:border-box;';
 
-list.appendChild(searchBox);
-var labels = {
-    survival: '🛺 Cambodia Survival Kit',
-    bar: '🍻 Nightlife & Bar Survival',
-    meeting: '🤝 Meeting People',
-    shopping: '🛍️ Shopping & Bargaining',
-    foodpro: '🍜 Food & Drink Pro',
-    emergency: '🚑 Emergency & Health',
-    days: '📅 Days & Time',
-    slang: '😎 Expressions & Slang',
-    weather: '🌴 Outdoors & Nature',
-    extras: '🔧 Useful Extras'
+  searchBox.oninput = function() {
+    searchPremiumPhrases(this.value);
+  };
+
+  list.appendChild(searchBox);
+
+  var labels = {
+    survival: 'Cambodia Survival Kit',
+    bar: 'Nightlife & Bar Survival',
+    meeting: 'Meeting People',
+    shopping: 'Shopping & Bargaining',
+    foodpro: 'Food & Drink Pro',
+    emergency: 'Emergency & Health',
+    days: 'Days & Time',
+    slang: 'Expressions & Slang',
+    weather: 'Outdoors & Nature',
+    extras: 'Useful Extras'
+  };
+
+  var khmerLabels = {
+    survival: 'ឃ្លាចាំបាច់',
+    bar: 'បារ និងការកម្សាន្តពេលរាត្រី',
+    meeting: 'ការជួបមនុស្សថ្មី',
+    shopping: 'ការទិញទំនិញ និងតថ្លៃ',
+    foodpro: 'អាហារ និងភេសជ្ជៈកម្រិតខ្ពស់',
+    emergency: 'គ្រាអាសន្ន និងសុខភាព',
+    days: 'ថ្ងៃ និងពេលវេលា',
+    slang: 'ឃ្លាប្រចាំថ្ងៃ និងពាក្យស្លែង',
+    weather: 'ខាងក្រៅ និងធម្មជាតិ',
+    extras: 'ឃ្លាមានប្រយោជន៍ផ្សេងទៀត'
   };
 
   var icons = {
@@ -762,6 +781,10 @@ var labels = {
 
     div.className = 'song-item';
 
+    var mainText = isEnglish ? khmerLabels[cat] : labels[cat];
+    var subText = isEnglish ? labels[cat] : khmerLabels[cat];
+    var titleFont = isEnglish ? 'Arial,sans-serif' : 'Fredoka One,cursive';
+
     div.innerHTML = `
       <div class="song-item-header">
 
@@ -776,6 +799,7 @@ var labels = {
             display:flex;
             align-items:center;
             justify-content:center;
+            flex-shrink:0;
           "
         >
           ${icons[cat]}
@@ -783,12 +807,17 @@ var labels = {
 
         <div>
 
-          <div class="song-info-title">
-            ${labels[cat]}
+          <div class="song-info-title"
+            style="font-weight:900;font-family:${titleFont};">
+            ${mainText}
+          </div>
+
+          <div style="font-size:13px;color:#555;margin-top:2px;">
+            ${subText}
           </div>
 
           <div class="song-info-sub">
-            ${premiumPhrases[cat].length} Premium phrases
+            ${premiumPhrases[cat].length} ${isEnglish ? 'ឃ្លា Premium' : 'Premium phrases'}
           </div>
 
         </div>
