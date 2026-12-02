@@ -297,11 +297,14 @@ const PremiumLicense = {
 
   // ===== DEVICE MANAGEMENT =====
 
-  manageDevices: async function(
+   manageDevices: async function(
     action,
     recoveryCode,
     deviceId = null
   ) {
+
+    const isEnglish = window.learningLang === 'english';
+    const t = (en, km) => isEnglish ? km : en;
 
     const code = this.normalizeRecoveryCode(recoveryCode);
 
@@ -309,7 +312,10 @@ const PremiumLicense = {
 
       return {
         success: false,
-        message: 'Please enter a valid recovery code.'
+        message: t(
+          'Please enter a valid recovery code.',
+          'សូមបញ្ចូលលេខកូដស្ដារសិទ្ធិដែលត្រឹមត្រូវ។'
+        )
       };
     }
 
@@ -317,7 +323,10 @@ const PremiumLicense = {
 
       return {
         success: false,
-        message: 'Invalid device management action.'
+        message: t(
+          'Invalid device management action.',
+          'សកម្មភាពគ្រប់គ្រងឧបករណ៍មិនត្រឹមត្រូវ។'
+        )
       };
     }
 
@@ -337,7 +346,10 @@ const PremiumLicense = {
 
           return {
             success: false,
-            message: 'Invalid device identifier.'
+            message: t(
+              'Invalid device identifier.',
+              'លេខសម្គាល់ឧបករណ៍មិនត្រឹមត្រូវ។'
+            )
           };
         }
 
@@ -367,8 +379,10 @@ const PremiumLicense = {
 
         return {
           success: false,
-          message: response?.message ||
-            'Unable to manage devices. Please try again.'
+          message: isEnglish
+            ? 'មិនអាចគ្រប់គ្រងឧបករណ៍បានទេ។ សូមព្យាយាមម្តងទៀត។'
+            : response?.message ||
+              'Unable to manage devices. Please try again.'
         };
       }
 
@@ -378,7 +392,10 @@ const PremiumLicense = {
 
       return {
         success: false,
-        message: 'Unable to connect. Please check your internet connection.'
+        message: t(
+          'Unable to connect. Please check your internet connection.',
+          'មិនអាចតភ្ជាប់បានទេ។ សូមពិនិត្យការតភ្ជាប់អ៊ីនធឺណិតរបស់អ្នក។'
+        )
       };
     }
   },
