@@ -3360,34 +3360,34 @@ function selectQuizMode(mode) {
   
 showQuizCategories();
 } 
-  function showQuizCategories() {
+ function showQuizCategories() {
   var grid = document.getElementById('quiz-cat-grid');
+  var isEnglish = window.learningLang === 'english';
 
   var freeLabels = {
-    greetings: '👋 Greetings',
-    food: '🍜 Food & Drink',
-    transport: '🛺 Getting Around',
-    social: '🤝 Social',
-    numbers: '🔢 Numbers',
-    days: '📅 Days',
-    funphrases: '😄 Fun Phrases'
+    greetings: isEnglish ? '👋 ការស្វាគមន៍' : '👋 Greetings',
+    food: isEnglish ? '🍜 អាហារ និងភេសជ្ជៈ' : '🍜 Food & Drink',
+    transport: isEnglish ? '🛺 ការធ្វើដំណើរ' : '🛺 Getting Around',
+    social: isEnglish ? '🤝 ការទំនាក់ទំនង' : '🤝 Social',
+    numbers: isEnglish ? '🔢 លេខ' : '🔢 Numbers',
+    days: isEnglish ? '📅 ថ្ងៃ' : '📅 Days',
+    funphrases: isEnglish ? '😄 ឃ្លាសប្បាយៗ' : '😄 Fun Phrases'
   };
 
- var premiumLabels = {
-    survival: '🛺 Cambodia Survival Kit',
-    bar: '🍻 Nightlife & Bar Survival',
-    meeting: '🤝 Meeting People',
-    shopping: '🛍️ Shopping & Bargaining',
-    foodpro: '🍜 Food & Drink Pro',
-    emergency: '🚑 Emergency & Health',
-    days: '📅 Days & Time',
-    slang: '😎 Expressions & Slang',
-    weather: '🌴 Outdoors & Nature',
-    extras: '🔧 Useful Extras'
+  var premiumLabels = {
+    survival: isEnglish ? '🛺 ឃ្លាចាំបាច់' : '🛺 Cambodia Survival Kit',
+    bar: isEnglish ? '🍻 បារ និងការកម្សាន្តពេលរាត្រី' : '🍻 Nightlife & Bar Survival',
+    meeting: isEnglish ? '🤝 ការជួបមនុស្សថ្មី' : '🤝 Meeting People',
+    shopping: isEnglish ? '🛍️ ការទិញទំនិញ និងតថ្លៃ' : '🛍️ Shopping & Bargaining',
+    foodpro: isEnglish ? '🍜 អាហារ និងភេសជ្ជៈកម្រិតខ្ពស់' : '🍜 Food & Drink Pro',
+    emergency: isEnglish ? '🚑 គ្រាអាសន្ន និងសុខភាព' : '🚑 Emergency & Health',
+    days: isEnglish ? '📅 ថ្ងៃ និងពេលវេលា' : '📅 Days & Time',
+    slang: isEnglish ? '😎 ឃ្លាប្រចាំថ្ងៃ និងពាក្យស្លែង' : '😎 Expressions & Slang',
+    weather: isEnglish ? '🌴 ខាងក្រៅ និងធម្មជាតិ' : '🌴 Outdoors & Nature',
+    extras: isEnglish ? '🔧 ឃ្លាមានប្រយោជន៍ផ្សេងទៀត' : '🔧 Useful Extras'
   };
 
   var labels = quizMode === 'premium' ? premiumLabels : freeLabels;
-
   grid.innerHTML = '';
 
   function addButton(cat, label) {
@@ -3401,7 +3401,7 @@ showQuizCategories();
     grid.appendChild(btn);
   }
 
-  addButton('all', '🌟 All Categories');
+  addButton('all', isEnglish ? '🌟 គ្រប់ប្រភេទ' : '🌟 All Categories');
 
   Object.keys(labels).forEach(function(cat) {
     addButton(cat, labels[cat]);
