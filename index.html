@@ -3581,7 +3581,19 @@ function showScore() {
     label = 'NEEDS MORE PRACTICE! Even the tuk tuk driver is confused — keep going!';
   }
   document.getElementById('quiz-score-emoji').textContent = emoji;
-  document.getElementById('quiz-score-label').textContent = label;
+  if (window.learningLang === 'english') {
+  if (pct === 100) {
+    label = 'អស្ចារ្យណាស់! អ្នកពិតជាពូកែមែន!';
+  } else if (pct >= 70) {
+    label = 'ល្អណាស់! បន្តការរៀនទៀត!';
+  } else if (pct >= 40) {
+    label = 'ល្អ! ត្រូវហាត់បន្ថែមទៀត!';
+  } else {
+    label = 'កុំបោះបង់! ព្យាយាមម្តងទៀត!';
+  }
+}
+
+document.getElementById('quiz-score-label').textContent = label;
   document.getElementById('quiz-progress-bar').style.width = '100%';
 }
 
