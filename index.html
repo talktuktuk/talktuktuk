@@ -1217,6 +1217,37 @@ function catLabelsPremium(cat) {
     weather: '🌴 Outdoors & Nature',
     extras: '🔧 Useful Extras'
   };
+
+  var khmerLabels = {
+    survival: '🛺 ឃ្លាចាំបាច់',
+    bar: '🍻 បារ និងការកម្សាន្តពេលរាត្រី',
+    meeting: '🤝 ការជួបមនុស្សថ្មី',
+    shopping: '🛍️ ការទិញទំនិញ និងតថ្លៃ',
+    foodpro: '🍜 អាហារ និងភេសជ្ជៈកម្រិតខ្ពស់',
+    emergency: '🚑 គ្រាអាសន្ន និងសុខភាព',
+    days: '📅 ថ្ងៃ និងពេលវេលា',
+    slang: '😎 ឃ្លាប្រចាំថ្ងៃ និងពាក្យស្លែង',
+    weather: '🌴 ខាងក្រៅ និងធម្មជាតិ',
+    extras: '🔧 ឃ្លាមានប្រយោជន៍ផ្សេងទៀត'
+  };
+
+  return window.learningLang === 'english'
+    ? (khmerLabels[cat] || cat)
+    : (labels[cat] || cat);
+}
+
+  var labels = {
+    survival: '🛺 Cambodia Survival Kit',
+    bar: '🍻 Nightlife & Bar Survival',
+    meeting: '🤝 Meeting People',
+    shopping: '🛍️ Shopping & Bargaining',
+    foodpro: '🍜 Food & Drink Pro',
+    emergency: '🚑 Emergency & Health',
+    days: '📅 Days & Time',
+    slang: '😎 Expressions & Slang',
+    weather: '🌴 Outdoors & Nature',
+    extras: '🔧 Useful Extras'
+  };
   return labels[cat] || cat;
 
 }
