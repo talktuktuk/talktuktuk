@@ -1039,7 +1039,17 @@ if (topics.length > 1) {
     var btn = document.createElement('button');
     var value = i === 0 ? '' : topic;
 
-    btn.textContent = topic;
+    var khmerTopics = {
+  'All phrases': 'ឃ្លាទាំងអស់',
+  'Bar': 'បារ',
+  'Survival': 'ឃ្លាចាំបាច់',
+  'Exercise': 'ការហាត់ប្រាណ',
+  'Travel': 'ការធ្វើដំណើរ'
+};
+
+btn.textContent = window.learningLang === 'english'
+  ? (khmerTopics[topic] || topic)
+  : topic;
     btn.style.cssText =
       'border:none;border-radius:20px;padding:10px 14px;font-size:13px;font-weight:700;cursor:pointer;';
 
