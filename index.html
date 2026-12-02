@@ -3497,7 +3497,8 @@ function showQuestion() {
     ? 'សំណួរទី ' + (quizCurrentIdx + 1) + ' នៃ ' + total
     : 'Question ' + (quizCurrentIdx + 1) + ' of ' + total;
   document.getElementById('quiz-next-wrap').style.display = 'none';
-
+document.querySelector('#quiz-next-wrap button').textContent =
+  window.learningLang === 'english' ? 'បន្ទាប់ →' : 'Next →';
   document.getElementById('quiz-q-text').textContent = q.khmer;
   document.getElementById('quiz-q-sub').textContent =
   window.learningLang === 'english' ? '' : q.phonetic;
