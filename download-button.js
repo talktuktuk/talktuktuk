@@ -38,7 +38,7 @@
       steps = [
         "This page is open inside another app.",
         "Tap the menu and choose Open in Chrome (or Open in browser).",
-        "Then tap INSTALL APP again."
+        "Then tap ADD TO HOME SCREEN again."
       ];
     } else if (isIOS) {
       steps = [
@@ -123,7 +123,7 @@
       '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" ' +
       'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
       '<circle cx="12" cy="12" r="10"/><path d="M12 7v8M8.5 11.5L12 15l3.5-3.5"/></svg>' +
-      "<span>INSTALL APP</span>";
+      "<span>ADD TO HOME SCREEN</span>";
 
     btn.addEventListener("click", function () {
       if (deferredPrompt) {
