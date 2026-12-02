@@ -6,7 +6,10 @@
 
 const PremiumUI = {
 
-  showManageDevices: function(initialCode = '') {
+   showManageDevices: function(initialCode = '') {
+    const isEnglish = window.learningLang === 'english';
+    const t = (en, km) => isEnglish ? km : en;
+
     const existing = document.getElementById('ttt-premium-overlay');
     if (existing) existing.remove();
 
@@ -20,21 +23,21 @@ const PremiumUI = {
     content.innerHTML = `
       <img src="NEW_TTT_LOGO.png" alt="Talk Tuk Tuk" style="width:85px;height:85px;object-fit:contain;">
 
-      <h2 style="color:#1565C0;">Manage My Devices</h2>
+      <h2 style="color:#1565C0;">${t('Manage My Devices', 'គ្រប់គ្រងឧបករណ៍របស់ខ្ញុំ')}</h2>
 
-      <p>Use your recovery code to manage your registered devices.</p>
+      <p>${t('Use your recovery code to manage your registered devices.', 'ប្រើលេខកូដស្ដារសិទ្ធិរបស់អ្នក ដើម្បីគ្រប់គ្រងឧបករណ៍ដែលបានចុះឈ្មោះ។')}</p>
 
-      <input type="password" autocomplete="off" aria-label="Recovery code" placeholder="Enter recovery code" style="width:100%;box-sizing:border-box;padding:12px;font-size:16px;border:1px solid #ccc;border-radius:8px;">
+      <input type="password" autocomplete="off" aria-label="${t('Recovery code', 'លេខកូដស្ដារសិទ្ធិ')}" placeholder="${t('Enter recovery code', 'បញ្ចូលលេខកូដស្ដារសិទ្ធិ')}" style="width:100%;box-sizing:border-box;padding:12px;font-size:16px;border:1px solid #ccc;border-radius:8px;">
 
-      <button type="button" data-action="list" style="width:100%;padding:12px;margin:10px 0;background:#FFD600;color:#222;border:0;border-radius:20px;">Show My Devices</button>
+      <button type="button" data-action="list" style="width:100%;padding:12px;margin:10px 0;background:#FFD600;color:#222;border:0;border-radius:20px;">${t('Show My Devices', 'បង្ហាញឧបករណ៍របស់ខ្ញុំ')}</button>
 
       <div role="status" style="font-size:14px;margin:8px 0;"></div>
 
       <div data-devices></div>
 
-      <button type="button" data-action="restore" hidden style="width:100%;padding:12px;margin:10px 0;background:#174B32;color:white;border:0;border-radius:20px;">Activate This Device</button>
+      <button type="button" data-action="restore" hidden style="width:100%;padding:12px;margin:10px 0;background:#174B32;color:white;border:0;border-radius:20px;">${t('Activate This Device', 'បើកសិទ្ធិប្រើប្រាស់លើឧបករណ៍នេះ')}</button>
 
-      <button type="button" data-action="close" style="width:100%;padding:12px;margin-top:10px;background:#eee;color:#333;border:0;border-radius:20px;">Back to Talk Tuk Tuk</button>`;
+      <button type="button" data-action="close" style="width:100%;padding:12px;margin-top:10px;background:#eee;color:#333;border:0;border-radius:20px;">${t('Back to Talk Tuk Tuk', 'ត្រឡប់ទៅ Talk Tuk Tuk')}</button>`;
 
     overlay.appendChild(content);
     document.body.appendChild(overlay);
@@ -80,7 +83,7 @@ const PremiumUI = {
       list.replaceChildren();
       restore.hidden = true;
       verifiedCode = '';
-      status.textContent = 'Checking devices...';
+      status.textContent = t('Checking devices...', 'កំពុងពិនិត្យឧបករណ៍...');
 
       const result = await PremiumLicense.listDevices(code);
 
@@ -92,7 +95,10 @@ const PremiumUI = {
       const maximumDevices = Number(result.maximum_devices);
 
       if (maximumDevices !== 1 && maximumDevices !== 2) {
-        status.textContent = 'Unable to confirm your device allowance. Please try again.';
+        status.textContent = t(
+          'Unable to confirm your device allowance. Please try again.',
+          'មិនអាចបញ្ជាក់ចំនួនឧបករណ៍ដែលអ្នកអាចប្រើបានទេ។ សូមព្យាយាមម្តងទៀត។'
+        );
         return;
       }
 
@@ -102,12 +108,12 @@ const PremiumUI = {
       const currentId = PremiumLicense.getDeviceId().toLowerCase();
 
       const packageName = maximumDevices === 2
-        ? 'Premium Duo'
-        : 'Premium Individual';
+        ? t('Premium Duo', 'កញ្ចប់ពិសេសសម្រាប់ពីរនាក់')
+        : t('Premium Individual', 'កញ្ចប់ពិសេសសម្រាប់ម្នាក់');
 
-      status.textContent = packageName + ' — ' +
-        devices.length + ' of ' + maximumDevices +
-        ' devices registered';
+      status.textContent = isEnglish
+        ? packageName + ' — បានចុះឈ្មោះ ' + devices.length + ' ក្នុងចំណោម ' + maximumDevices + ' ឧបករណ៍'
+        : packageName + ' — ' + devices.length + ' of ' + maximumDevices + ' devices registered';
 
       devices.forEach(device => {
 
@@ -115,20 +121,25 @@ const PremiumUI = {
         row.style.cssText = 'border:1px solid #ddd;border-radius:12px;padding:12px;margin:8px 0;text-align:left;';
 
         const name = document.createElement('strong');
-        name.textContent = device.device_name || 'Unknown device';
+        name.textContent = device.device_name || t('Unknown device', 'ឧបករណ៍មិនស្គាល់');
 
         const detail = document.createElement('p');
         const current = device.device_id === currentId;
-        detail.textContent = current ? 'This device' : 'Registered device';
+        detail.textContent = current
+          ? t('This device', 'ឧបករណ៍នេះ')
+          : t('Registered device', 'ឧបករណ៍ដែលបានចុះឈ្មោះ');
 
         const remove = document.createElement('button');
         remove.type = 'button';
-        remove.textContent = 'Remove device';
+        remove.textContent = t('Remove device', 'លុបឧបករណ៍');
         remove.style.cssText = 'padding:8px;color:#b71c1c;background:#fff;border:1px solid #b71c1c;border-radius:8px;';
 
         remove.onclick = async function() {
 
-          if (busy || !confirm('Remove ' + name.textContent + '? You can activate a replacement for free.')) return;
+          if (busy || !confirm(t(
+            'Remove ' + name.textContent + '? You can activate a replacement for free.',
+            'លុប ' + name.textContent + '? អ្នកអាចប្តូរទៅឧបករណ៍ថ្មីដោយឥតគិតថ្លៃ។'
+          ))) return;
 
           setBusy(true);
 
