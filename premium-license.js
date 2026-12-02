@@ -386,6 +386,27 @@ const PremiumLicense = {
         };
       }
 
+      if (isEnglish) {
+        return {
+          ...response,
+          message: action === 'remove'
+            ? 'បានដកឧបករណ៍ចេញដោយជោគជ័យ។'
+            : 'បានបង្ហាញឧបករណ៍ដែលបានចុះឈ្មោះ។',
+          ...(Array.isArray(response.devices) ? {
+            devices: response.devices.map(device => ({
+              ...device,
+              device_name: ({
+                'Android device': 'ឧបករណ៍ Android',
+                'Windows computer': 'កុំព្យូទ័រ Windows',
+                'Mac computer': 'កុំព្យូទ័រ Mac',
+                'Linux computer': 'កុំព្យូទ័រ Linux',
+                'Other device': 'ឧបករណ៍ផ្សេងទៀត'
+              })[device.device_name] || device.device_name
+            }))
+          } : {})
+        };
+      }
+
       return response;
 
     } catch (err) {
@@ -477,13 +498,17 @@ const PremiumLicense = {
 
       return {
         success: true,
-        message: 'Premium is already unlocked on this device.'
+        message: window.learningLang === 'english'
+          ? 'ឧបករណ៍នេះមានសិទ្ធិប្រើឃ្លាពិសេសរួចហើយ។'
+          : 'Premium is already unlocked on this device.'
       };
     }
 
     return {
       success: false,
-      message: 'Please enter your Premium recovery code.'
+      message: window.learningLang === 'english'
+        ? 'សូមបញ្ចូលលេខកូដស្ដារសិទ្ធិរបស់អ្នក។'
+        : 'Please enter your Premium recovery code.'
     };
   },
 
