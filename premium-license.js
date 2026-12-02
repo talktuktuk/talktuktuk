@@ -57,8 +57,9 @@ const PremiumLicense = {
   },
 
   isUnlocked: function() {
-    return localStorage.getItem(this.storageKey) === 'true';
-  },
+  return localStorage.getItem(this.storageKey) === 'true' &&
+    Boolean(this.getStoredCode() || this.getRecoveryCode());
+},
 
   getStoredCode: function() {
     return localStorage.getItem(this.codeStorageKey);
