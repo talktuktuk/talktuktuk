@@ -2280,6 +2280,9 @@ renderLanguageTips();
   renderQuizLanguage();
   renderFreeCategoryLanguage();
   renderRemainingLanguage();
+  if (document.getElementById('premium-categories').style.display === 'block' && PremiumLicense.isUnlocked()) {
+  openPremiumCategories();
+}
   document.getElementById('lang-overlay').style.display = 'none';
   var flag = document.getElementById('lang-flag');
   var label = document.getElementById('lang-label');
