@@ -3792,43 +3792,51 @@ function nextQuestion() {
 function showScore() {
   document.getElementById('quiz-question').style.display = 'none';
   document.getElementById('quiz-score').style.display = 'block';
+
   var total = quizQuestions.length;
   var pct = Math.round((quizScore / total) * 100);
+  var isEnglish = window.learningLang === 'english';
+
   document.getElementById('quiz-score-num').textContent = quizScore + ' / ' + total;
+
   var emoji, label;
+
   if (pct === 100) {
-    emoji = '🛺👑';
-    label = 'TUK TUK LEGEND! You nailed it — the locals will think you grew up here!';
+    emoji = isEnglish ? '🏆🌟' : '🛺👑';
+    label = isEnglish
+      ? 'អស្ចារ្យណាស់! អ្នកជាតារាភាសាអង់គ្លេស!'
+      : 'TUK TUK LEGEND! You nailed it — the locals will think you grew up here!';
+
   } else if (pct >= 70) {
-    emoji = '🇰🇭😎';
-    label = 'ALMOST LOCAL! A few more rides in the tuk tuk and you will be fluent!';
+    emoji = isEnglish ? '😎🛺' : '🇰🇭😎';
+    label = isEnglish
+      ? 'ជិតដល់គោលដៅហើយ! ជិះតុកតុកបន្តិចទៀត អ្នកនឹងកាន់តែពូកែភាសាអង់គ្លេស!'
+      : 'ALMOST LOCAL! A few more rides in the tuk tuk and you will be fluent!';
+
   } else if (pct >= 40) {
-    emoji = '📚🛺';
-    label = 'NEEDS MORE PRACTICE! Jump back in the tuk tuk and keep learning!';
+    emoji = isEnglish ? '💪🛺' : '📚🛺';
+    label = isEnglish
+      ? 'ល្អណាស់! តុកតុករបស់អ្នកកំពុងធ្វើដំណើរទៅមុខ!'
+      : 'NEEDS MORE PRACTICE! Jump back in the tuk tuk and keep learning!';
+
   } else {
     emoji = '😅🛺';
-    label = 'NEEDS MORE PRACTICE! Even the tuk tuk driver is confused — keep going!';
+    label = isEnglish
+      ? 'កុំបោះបង់! ឡើងតុកតុកវិញ ហើយសាកល្បងម្តងទៀត!'
+      : 'NEEDS MORE PRACTICE! Even the tuk tuk driver is confused — keep going!';
   }
+
   document.getElementById('quiz-score-emoji').textContent = emoji;
-  if (window.learningLang === 'english') {
-  if (pct === 100) {
-    label = 'អស្ចារ្យណាស់! អ្នកពិតជាពូកែមែន!';
-  } else if (pct >= 70) {
-    label = 'ល្អណាស់! បន្តការរៀនទៀត!';
-  } else if (pct >= 40) {
-    label = 'ល្អ! ត្រូវហាត់បន្ថែមទៀត!';
-  } else {
-    label = 'កុំបោះបង់! ព្យាយាមម្តងទៀត!';
-  }
-}
+  document.getElementById('quiz-score-label').textContent = label;
 
-document.getElementById('quiz-score-label').textContent = label;
   document.querySelector('#quiz-score button[onclick="restartQuiz()"]').textContent =
-  window.learningLang === 'english' ? 'សាកល្បងម្តងទៀត!' : 'Try Again!';
+    isEnglish ? 'សាកល្បងម្តងទៀត!' : 'Try Again!';
 
-document.querySelector('#quiz-score button[onclick="showMain(\'quiz\')"]').textContent =
-  window.learningLang === 'english' ? 'ប្តូរប្រភេទ' : 'Change Category';
+  document.querySelector('#quiz-score button[onclick="showMain(\'quiz\')"]').textContent =
+    isEnglish ? 'ប្តូរប្រភេទ' : 'Change Category';
+
   document.getElementById('quiz-progress-bar').style.width = '100%';
+}
 }
 
 function restartQuiz() {
