@@ -2172,6 +2172,16 @@ function setLang(lang) {
   window.learningLang = lang;
    var isEnglish = lang === 'english';
 
+document.querySelector('.header-sub').textContent =
+  isEnglish
+    ? 'រៀនភាសាអង់គ្លេសមូលដ្ឋានបានរហ័ស!'
+    : 'Learn Basic Khmer Quickly!';
+
+document.querySelector('.charity-banner').innerHTML =
+  isEnglish
+    ? '២០% នៃប្រាក់ចំណេញរបស់កម្មវិធីត្រូវបានបរិច្ចាគដល់អង្គការសប្បុរសធម៌នៅកម្ពុជា — <a href="#" onclick="showMain(\'about\'); return false;">ស្វែងយល់បន្ថែម</a>'
+    : '20% of app profits support Cambodian charities — <a href="#" onclick="showMain(\'about\'); return false;">Find out more</a>';
+
   document.getElementById('mtab-phrases').innerHTML =
     isEnglish ? '💬<br>ឃ្លាឥតគិតថ្លៃ' : '💬<br>FREE Phrases';
 
