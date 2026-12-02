@@ -3492,7 +3492,10 @@ function showQuestion() {
   var total = quizQuestions.length;
 
   document.getElementById('quiz-progress-bar').style.width = ((quizCurrentIdx / total) * 100) + '%';
-  document.getElementById('quiz-q-num').textContent = 'Question ' + (quizCurrentIdx + 1) + ' of ' + total;
+  document.getElementById('quiz-q-num').textContent =
+  window.learningLang === 'english'
+    ? 'សំណួរទី ' + (quizCurrentIdx + 1) + ' នៃ ' + total
+    : 'Question ' + (quizCurrentIdx + 1) + ' of ' + total;
   document.getElementById('quiz-next-wrap').style.display = 'none';
 
   document.getElementById('quiz-q-text').textContent = q.khmer;
