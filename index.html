@@ -3398,7 +3398,13 @@ if (!saved || (version > 1 && !savedVersion)) {
   }
 }
   async function downloadPremiumOffline() {
-
+if (navigator.storage && navigator.storage.persist) {
+    try {
+      await navigator.storage.persist();
+    } catch (error) {
+      console.warn('Persistent storage unavailable:', error);
+    }
+  }
   var button = document.getElementById('premium-offline-download-btn');
   var status = document.getElementById('premium-offline-download-status');
 
