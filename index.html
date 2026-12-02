@@ -3496,7 +3496,8 @@ function showQuestion() {
   document.getElementById('quiz-next-wrap').style.display = 'none';
 
   document.getElementById('quiz-q-text').textContent = q.khmer;
-  document.getElementById('quiz-q-sub').textContent = q.phonetic;
+  document.getElementById('quiz-q-sub').textContent =
+  window.learningLang === 'english' ? '' : q.phonetic;
 
 var qCat = q.cat || quizSelectedCat;
 var source = getQuizPhrases();
