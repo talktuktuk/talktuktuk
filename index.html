@@ -205,7 +205,7 @@ html, body { font-family: 'Nunito', sans-serif; background: var(--dark); min-hei
       <img src="NEW_TTT_LOGO.png" style="width:110px;height:110px;border-radius:50%;object-fit:cover;" alt="Talk Tuk Tuk">
     </div>
     <h2>Talk Tuk Tuk</h2>
-    <p>What would you like to learn today?</p>
+    <p>What would you like to learn today?<br>ថ្ងៃនេះអ្នកចង់រៀនភាសាអ្វី?</p>
     <button class="lang-btn lang-btn-khmer" onclick="setLang('khmer')" style="position:relative;padding-left:55px;">
   <img src="https://flagcdn.com/w80/kh.png" alt="Cambodia" style="position:absolute;left:25px;top:50%;transform:translateY(-50%);width:36px;height:24px;object-fit:contain;">
   I want to learn Khmer
@@ -817,7 +817,7 @@ function openPremiumCategories() {
           </div>
 
           <div class="song-info-sub">
-            ${premiumPhrases[cat].length} ${isEnglish ? 'ឃ្លា Premium' : 'Premium phrases'}
+            ${premiumPhrases[cat].length} ${isEnglish ? 'ឃ្លាពិសេស' : 'Premium phrases'}
           </div>
 
         </div>
@@ -937,6 +937,7 @@ var matched = rawQuery.length === 1
       });
     });
 
+if (/[\u1780-\u17ff]/.test(rawQuery)) { matched = (p.khmer || '').replace(/\s/g,'').includes(rawQuery.replace(/\s/g,'')); }
 if (!matched) return;
 
       count++;
@@ -946,7 +947,11 @@ if (!matched) return;
 
 item.style.cssText = 'padding:14px;cursor:pointer;font-size:18px;font-weight:700;';
 
-item.textContent = window.learningLang === 'english' ? p.khmer : p.english;
+item.textContent = uiText(p.english,p.khmer);
+var subtitle = document.createElement('div');
+subtitle.style.cssText = 'font-size:13px;color:#555;font-weight:400;';
+subtitle.textContent = uiText(p.khmer,p.english);
+item.appendChild(subtitle);
 
       item.onclick = function() {
   window.tttFromSearch = true;
@@ -960,7 +965,7 @@ item.textContent = window.learningLang === 'english' ? p.khmer : p.english;
   });
 
   if (count === 0) {
-    results.textContent = 'No matching phrases found';
+    results.textContent = uiText('No matching phrases found', 'រកមិនឃើញឃ្លាដែលត្រូវគ្នា');
     results.style.cssText = 'padding:15px;color:white;';
   }
 
@@ -2164,6 +2169,29 @@ function startCountdown(type, callback) {
 // Language mode
 window.learningLang = 'khmer'; // default
 
+function uiText(en, km) { return window.learningLang === 'english' ? km : en; }
+var uiOriginalNodes = new WeakMap();
+function renderRemainingLanguage() {
+  var translations = {"Premium": "ពិសេស", "Take your Khmer or English to the next level with Talk Tuk Tuk Premium.": "បង្កើនសមត្ថភាពភាសាអង់គ្លេសរបស់អ្នកជាមួយ Talk Tuk Tuk ពិសេស។", "Enjoy 250 video phrases, fun interactive quizzes and offline learning wherever you go.": "រីករាយជាមួយវីដេអូឃ្លា ២៥០ តេស្តអន្តរកម្ម និងការរៀនដោយគ្មានអ៊ីនធឺណិត។", "Learn at your own pace, anytime, anywhere!": "រៀនតាមល្បឿនរបស់អ្នក គ្រប់ពេល គ្រប់ទីកន្លែង!", "Love the Free Version?": "ចូលចិត្តកំណែឥតគិតថ្លៃមែនទេ?", "Your 50 phrases & practice quizzes are": "ឃ្លា ៥០ និងតេស្តអនុវត្តរបស់អ្នក", "free for life": "ឥតគិតថ្លៃមួយជីវិត", "Unlock the Full App": "ដោះសោកម្មវិធីពេញលេញ", "Individual — $4.99 (1 device)": "ម្នាក់ — $4.99 (១ ឧបករណ៍)", "Duo — $7.99 (2 devices)": "ពីរនាក់ — $7.99 (២ ឧបករណ៍)", "ONE-TIME PAYMENT • NO SUBSCRIPTIONS": "បង់តែម្តង • គ្មានការបង់ប្រចាំខែ", "50 FREE + 200 Premium phrases": "ឃ្លាឥតគិតថ្លៃ ៥០ + ឃ្លាពិសេស ២០០", "250 video phrases in total": "វីដេអូឃ្លាសរុប ២៥០", "✓ Listen, learn and speak": "✓ ស្តាប់ រៀន និងនិយាយ", "✓ Full interactive quiz access": "✓ ប្រើតេស្តអន្តរកម្មទាំងអស់", "✓ Download and learn offline": "✓ ទាញយក និងរៀនដោយគ្មានអ៊ីនធឺណិត", "✓ Free future phrase updates": "✓ ទទួលឃ្លាថ្មីដោយឥតគិតថ្លៃ", "✓ Lifetime access": "✓ ប្រើបានមួយជីវិត", "✓ No advertisements": "✓ គ្មានការផ្សាយពាណិជ្ជកម្ម", "Choose Your Premium Package": "ជ្រើសរើសកញ្ចប់ពិសេសរបស់អ្នក", "About Talk Tuk Tuk": "អំពី Talk Tuk Tuk", "Talk Tuk Tuk helps tourists, expats and Cambodians connect through language. Learn basic Khmer phrases quickly — or practise your English — with short video clips of real words and phrases used every day in Cambodia.": "Talk Tuk Tuk ជួយភ្ញៀវទេសចរ ជនបរទេសដែលរស់នៅកម្ពុជា និងប្រជាជនកម្ពុជាទំនាក់ទំនងគ្នាតាមរយៈភាសា។ រៀនឃ្លាភាសាខ្មែរមូលដ្ឋាន ឬអនុវត្តភាសាអង់គ្លេសតាមវីដេអូខ្លីៗនៃពាក្យ និងឃ្លាប្រើប្រាស់ប្រចាំថ្ងៃ។", "No boring lessons. No textbooks. Just pick a category, watch a short clip, and start talking. Whether you're haggling at the market, ordering food, or just want to make your tuk tuk driver smile — Talk Tuk Tuk has you covered.": "គ្មានមេរៀនគួរឱ្យធុញ គ្មានសៀវភៅសិក្សា។ គ្រាន់តែជ្រើសប្រភេទ មើលវីដេអូខ្លី ហើយចាប់ផ្តើមនិយាយ។ មិនថាតថ្លៃនៅផ្សារ កុម្ម៉ង់ម្ហូប ឬចង់ធ្វើឱ្យអ្នកបើករ៉ឺម៉កញញឹមទេ Talk Tuk Tuk អាចជួយអ្នកបាន។", "Already purchased Premium?": "បានទិញកញ្ចប់ពិសេសរួចហើយ?", "Restore your lifetime access if you change your phone or reinstall Talk Tuk Tuk.": "ស្ដារសិទ្ធិប្រើប្រាស់មួយជីវិត ពេលប្តូរទូរស័ព្ទ ឬដំឡើង Talk Tuk Tuk ឡើងវិញ។", "Restore Premium Access": "ស្ដារសិទ្ធិពិសេស", "Manage your registered devices and replace an old device at no extra cost.": "គ្រប់គ្រងឧបករណ៍ដែលបានចុះឈ្មោះ និងប្តូរឧបករណ៍ចាស់ដោយឥតគិតថ្លៃ។", "Manage My Devices": "គ្រប់គ្រងឧបករណ៍របស់ខ្ញុំ", "Update Access Code": "ប្តូរលេខកូដចូលប្រើ", "of app profits go directly to Cambodian charities": "នៃប្រាក់ចំណេញកម្មវិធីត្រូវបានបរិច្ចាគដល់អង្គការសប្បុរសធម៌នៅកម្ពុជា", "Supporting Cambodian Charities": "គាំទ្រអង្គការសប្បុរសធម៌នៅកម្ពុជា", "Kantha Bopha Children's Hospitals": "មន្ទីរពេទ្យកុមារគន្ធបុប្ផា", "Providing free healthcare to children across Cambodia. Founded by the late Dr Beat Richner, treating thousands of children every year regardless of ability to pay.": "ផ្តល់សេវាព្យាបាលដោយឥតគិតថ្លៃដល់កុមារទូទាំងកម្ពុជា។ បង្កើតឡើងដោយលោកវេជ្ជបណ្ឌិត Beat Richner និងព្យាបាលកុមាររាប់ពាន់នាក់រៀងរាល់ឆ្នាំ ដោយមិនគិតពីលទ្ធភាពបង់ប្រាក់។", "Visit charity website ↗": "ចូលមើលគេហទំព័រអង្គការ ↗", "Privacy Policy": "គោលការណ៍ឯកជនភាព", "Terms & Conditions": "លក្ខខណ្ឌប្រើប្រាស់", "Refund Policy": "គោលការណ៍សងប្រាក់", "← Back": "← ត្រឡប់ក្រោយ"};
+  document.querySelectorAll('#panel-premium, #panel-about, a[href="privacy.html"], a[href="terms.html"], a[href="refund.html"], #phrase-player button').forEach(function(root) {
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    var node;
+    while ((node = walker.nextNode())) {
+      var original = uiOriginalNodes.get(node) || node.nodeValue;
+      var key = original.trim();
+      if (Object.prototype.hasOwnProperty.call(translations,key)) {
+        uiOriginalNodes.set(node,original);
+        node.nodeValue = uiText(original, translations[key]);
+      }
+    }
+  });
+  document.getElementById('offline-download-btn').textContent = uiText('Download Free 50 for Offline Use (65 MB)', 'ទាញយកឃ្លាឥតគិតថ្លៃ ៥០ សម្រាប់ប្រើដោយគ្មានអ៊ីនធឺណិត (65 MB)');
+  document.querySelector('.footer').textContent = uiText('© 2026 Talk Tuk Tuk | Made with ❤️ in Siem Reap, Cambodia','© 2026 Talk Tuk Tuk | បង្កើតដោយ ❤️ នៅសៀមរាប កម្ពុជា');
+  updateCategoryCounts();
+  checkFreeOffline();
+  if (PremiumLicense.isUnlocked()) checkPremiumOffline();
+}
+
 function setLang(lang) {
   var premiumArea = document.getElementById('premium-area');
   if (premiumArea) {
@@ -2239,6 +2267,7 @@ document.querySelector('#premium-categories > div:last-child > p').textContent =
 renderLanguageTips();
   renderQuizLanguage();
   renderFreeCategoryLanguage();
+  renderRemainingLanguage();
   document.getElementById('lang-overlay').style.display = 'none';
   var flag = document.getElementById('lang-flag');
   var label = document.getElementById('lang-label');
@@ -2741,13 +2770,13 @@ async function openPhrase(p) {
   document.getElementById('premium-categories').style.display = 'none';
   var isEnglish = window.learningLang === 'english';
 
-  document.getElementById('phrase-player-title').textContent = p.english;
+  document.getElementById('phrase-player-title').textContent = isEnglish ? p.khmer : p.english;
 
   if (isEnglish) {
     document.getElementById('phrase-khmer').textContent = p.english;
     document.getElementById('phrase-khmer').style.color = '#1565C0';
     document.getElementById('phrase-english').textContent = p.khmer;
-    document.getElementById('phrase-phonetic').textContent = p.phonetic;
+    document.getElementById('phrase-phonetic').textContent = '';
   } else {
     document.getElementById('phrase-khmer').textContent = p.khmer;
     document.getElementById('phrase-khmer').style.color = '#1565C0';
@@ -2805,7 +2834,7 @@ if (p.id && Object.values(premiumPhrases).flat().some(function(phrase) {
   } catch (err) {
 
    console.error('Premium video error:', err);
-alert('Sorry, this Premium video could not be loaded.');
+alert(uiText('Sorry, this Premium video could not be loaded.', 'សូមអភ័យទោស មិនអាចបើកវីដេអូពិសេសនេះបានទេ។'));
 closePhrasePlayer();
 return;
   }
@@ -3237,7 +3266,7 @@ function loadPhrases() {
 
     button.style.display = 'none';
     status.style.color = '#4ade80';
-    status.textContent = '✓ All ' + allPhrases.length + ' Free phrases available offline';
+    status.textContent = uiText('✓ All ' + allPhrases.length + ' Free phrases available offline', '✓ ឃ្លាឥតគិតថ្លៃទាំង ' + allPhrases.length + ' អាចប្រើដោយគ្មានអ៊ីនធឺណិត');
 
   } catch (error) {
     console.log('Offline check failed:', error);
@@ -3251,7 +3280,7 @@ async function downloadFreeOffline() {
   var allPhrases = Object.values(phrases).flat();
 
   if (!allPhrases.length) {
-    status.textContent = 'Please wait for phrases to load.';
+    status.textContent = uiText('Please wait for phrases to load.', 'សូមរង់ចាំការផ្ទុកឃ្លា។');
     return;
   }
 
@@ -3267,7 +3296,7 @@ async function downloadFreeOffline() {
     var url = baseMediaURL + allPhrases[i].id + '.mp4';
 
     status.textContent =
-      'Saving video ' + (i + 1) + ' of ' + allPhrases.length;
+      uiText('Saving video ' + (i + 1) + ' of ' + allPhrases.length, 'កំពុងរក្សាទុកវីដេអូ ' + (i + 1) + ' នៃ ' + allPhrases.length);
 
     try {
 
@@ -3299,12 +3328,12 @@ async function downloadFreeOffline() {
   if (failed === 0) {
    button.style.display = 'none';
 status.style.color = '#4ade80';
-status.textContent = '✓ All 70 Free phrases available offline';
+status.textContent = uiText('✓ All ' + (downloaded + skipped) + ' Free phrases available offline', '✓ ឃ្លាឥតគិតថ្លៃទាំង ' + (downloaded + skipped) + ' អាចប្រើដោយគ្មានអ៊ីនធឺណិត');
   } else {
-    button.textContent = 'Try Download Again';
+    button.textContent = uiText('Try Download Again', 'សាកល្បងទាញយកម្តងទៀត');
     status.textContent =
-      'Saved ' + (downloaded + skipped) +
-      ' videos. ' + failed + ' failed.';
+      uiText('Saved ' + (downloaded + skipped) +
+      ' videos. ' + failed + ' failed.', 'រក្សាទុកបាន ' + (downloaded + skipped) + ' វីដេអូ។ បរាជ័យ ' + failed);
   }
 }
   var videoVersions = {
@@ -3340,16 +3369,16 @@ var savedVersion = await cache.match(url + '?version=' + version);
 
 if (!saved || (version > 1 && !savedVersion)) {
   button.style.display = 'block';
-  button.textContent = 'Download Missing or Updated Videos';
+  button.textContent = uiText('Download Missing or Updated Videos', 'ទាញយកវីដេអូដែលខ្វះ ឬបានកែប្រែ');
   status.style.color = '#FFD600';
-  status.textContent = 'New or missing Premium videos available';
+  status.textContent = uiText('New or missing Premium videos available', 'មានវីដេអូពិសេសថ្មី ឬមិនទាន់បានទាញយក');
   return;
 }
     }
 
     button.style.display = 'none';
     status.style.color = '#4ade80';
-    status.textContent = '✓ All ' + allPhrases.length + ' Premium phrases available offline';
+    status.textContent = uiText('✓ All ' + allPhrases.length + ' Premium phrases available offline', '✓ ឃ្លាពិសេសទាំង ' + allPhrases.length + ' អាចប្រើដោយគ្មានអ៊ីនធឺណិត');
 
   } catch (error) {
     console.log('Premium offline check failed:', error);
@@ -3362,7 +3391,7 @@ if (!saved || (version > 1 && !savedVersion)) {
 
 var allPhrases = Object.values(premiumPhrases).flat();
     if (!allPhrases.length) {
-    status.textContent = 'Please wait for Premium phrases to load.';
+    status.textContent = uiText('Please wait for Premium phrases to load.', 'សូមរង់ចាំការផ្ទុកឃ្លាពិសេស។');
     return;
   }
 
@@ -3390,7 +3419,7 @@ if (existing && (savedVersion || version === 1)) {
   continue;
 }
     status.textContent =
-      'Saving Premium video ' + (i + 1) + ' of ' + allPhrases.length;
+      uiText('Saving Premium video ' + (i + 1) + ' of ' + allPhrases.length, 'កំពុងរក្សាទុកវីដេអូពិសេស ' + (i + 1) + ' នៃ ' + allPhrases.length);
 
     try {
 
@@ -3438,7 +3467,7 @@ for (var attempt = 1; attempt <= 3; attempt++) {
     }
 
     status.textContent =
-      'Retrying ' + p.id + ' (' + (attempt + 1) + ' of 3)';
+      uiText('Retrying ' + p.id + ' (' + (attempt + 1) + ' of 3)', 'កំពុងព្យាយាមម្តងទៀត ' + p.id + ' (' + (attempt + 1) + ' នៃ 3)');
 
     await new Promise(resolve => setTimeout(resolve, 2000));
   }
@@ -3473,16 +3502,16 @@ firstError = p.id + ': ' + (error.message || String(error));
 
  button.style.display = 'none';
 status.style.color = '#4ade80';
-status.textContent = '✓ All ' + (downloaded + skipped) + ' Premium phrases available offline';
+status.textContent = uiText('✓ All ' + (downloaded + skipped) + ' Premium phrases available offline', '✓ ឃ្លាពិសេសទាំង ' + (downloaded + skipped) + ' អាចប្រើដោយគ្មានអ៊ីនធឺណិត');
 
   } else {
 
-    button.textContent = 'Download Remaining ' + failed +
-  (failed === 1 ? ' Video' : ' Videos');
+    button.textContent = uiText('Download Remaining ' + failed +
+  (failed === 1 ? ' Video' : ' Videos'), 'ទាញយកវីដេអូដែលនៅសល់ ' + failed);
 
 status.textContent =
-  'Almost there! 🛺 ' + (downloaded + skipped) +
-  ' of ' + (downloaded + skipped + failed) + ' videos downloaded. Your downloaded videos are safe. Simply click the button to download the remaining videos.';
+  uiText('Almost there! 🛺 ' + (downloaded + skipped) +
+  ' of ' + (downloaded + skipped + failed) + ' videos downloaded. Your downloaded videos are safe. Simply click the button to download the remaining videos.', 'ជិតរួចរាល់ហើយ! 🛺 បានទាញយក ' + (downloaded + skipped) + ' នៃ ' + (downloaded + skipped + failed) + ' វីដេអូ។ វីដេអូដែលបានទាញយកនៅតែមានសុវត្ថិភាព។ ចុចប៊ូតុងដើម្បីទាញយកវីដេអូដែលនៅសល់។');
 
 console.warn('Failed IDs:', failedIDs.join(', '), 'Error:', firstError);
       }
@@ -3502,20 +3531,13 @@ console.warn('Failed IDs:', failedIDs.join(', '), 'Error:', firstError);
 }
 
 function updateCategoryCounts() {
-  var catInfo = {
-    greetings: { el: 'cat-sub-greetings', preview: function(p) { return p.slice(0,2).map(function(x){return x.english;}).join(', ') + '...'; } },
-    food:      { el: 'cat-sub-food',      preview: function(p) { return p.slice(0,3).map(function(x){return x.english;}).join(', ') + '...'; } },
-    transport: { el: 'cat-sub-transport', preview: function(p) { return p.slice(0,2).map(function(x){return x.english;}).join(', ') + '...'; } },
-    social:    { el: 'cat-sub-social',    preview: function(p) { return p.slice(0,2).map(function(x){return x.english;}).join(', ') + '...'; } },
-    numbers:   { el: 'cat-sub-numbers',   preview: function(p) { return p.length + ' numbers'; } },
-    days:      { el: 'cat-sub-days',      preview: function(p) { return p.slice(0,2).map(function(x){return x.english;}).join(', ') + '...'; } },
-    colours:   { el: 'cat-sub-colours',   preview: function(p) { return p.slice(0,3).map(function(x){return x.english;}).join(', ') + '...'; } }
-  };
-  Object.keys(catInfo).forEach(function(cat) {
-    var el = document.getElementById(catInfo[cat].el);
+  var previews = {greetings:2,food:3,transport:2,social:2,numbers:0,days:2,funphrases:3};
+  Object.keys(previews).forEach(function(cat) {
+    var el = document.getElementById('cat-sub-' + cat);
     if (!el || !phrases[cat]) return;
-    var count = phrases[cat].length;
-    el.textContent = count + ' phrases · ' + catInfo[cat].preview(phrases[cat]);
+    var items = phrases[cat];
+    var preview = cat === 'numbers' ? uiText(items.length + ' numbers', 'លេខ ' + items.length) : items.slice(0,previews[cat]).map(function(p){return uiText(p.english,p.khmer);}).join(', ') + '...';
+    el.textContent = items.length + uiText(' phrases · ', ' ឃ្លា · ') + preview;
   });
 }
 
@@ -3545,7 +3567,7 @@ function renderQuizLanguage() {
     isEnglish ? '🆓 តេស្តឥតគិតថ្លៃ' : '🆓 Free Quiz';
 
   document.getElementById('quiz-mode-premium').textContent =
-    isEnglish ? '⭐ តេស្ត Premium' : '⭐ Premium Quiz';
+    isEnglish ? '⭐ តេស្តពិសេស' : '⭐ Premium Quiz';
 
   showQuizCategories();
 }
@@ -3677,7 +3699,7 @@ function startQuiz() {
   }
 
   if (pool.length === 0) {
-    alert('No phrases available for this category.');
+    alert(uiText('No phrases available for this category.', 'មិនមានឃ្លាក្នុងប្រភេទនេះទេ។'));
     return;
   }
 
@@ -3862,13 +3884,13 @@ if (new URLSearchParams(window.location.search).get('from') === 'karma') {
 async function restorePremiumAccess() {
 
   const code = prompt(
-    'Enter your Talk Tuk Tuk Premium recovery code:'
+    uiText('Enter your Talk Tuk Tuk Premium recovery code:', 'បញ្ចូលលេខកូដស្ដារសិទ្ធិពិសេសរបស់អ្នក៖')
   );
 
   if (code === null) return;
 
   if (!code.trim()) {
-    alert('Please enter your recovery code.');
+    alert(uiText('Please enter your recovery code.', 'សូមបញ្ចូលលេខកូដស្ដារសិទ្ធិរបស់អ្នក។'));
     return;
   }
 
@@ -3886,13 +3908,13 @@ async function restorePremiumAccess() {
 async function updateTesterAccessCode() {
 
   const code = prompt(
-    'Enter your new Talk Tuk Tuk access code:'
+    uiText('Enter your new Talk Tuk Tuk access code:', 'បញ្ចូលលេខកូដចូលប្រើថ្មីរបស់អ្នក៖')
   );
 
   if (code === null) return;
 
   if (!code.trim()) {
-    alert('Please enter your access code.');
+    alert(uiText('Please enter your access code.', 'សូមបញ្ចូលលេខកូដចូលប្រើរបស់អ្នក។'));
     return;
   }
 
