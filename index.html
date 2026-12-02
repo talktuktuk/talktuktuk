@@ -3937,8 +3937,9 @@ async function updateTesterAccessCode() {
 </script>
   <script>
 window.addEventListener('load', function () {
-  if (new URLSearchParams(window.location.search).get('page') === 'premium') {
-    setLang('khmer');
+ if (new URLSearchParams(window.location.search).get('page') === 'premium') {
+    var lang = new URLSearchParams(window.location.search).get('lang');
+    setLang(lang === 'english' ? 'english' : 'khmer');
     showMain('premium');
   }
 });
