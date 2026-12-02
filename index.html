@@ -2170,6 +2170,22 @@ function setLang(lang) {
     premiumArea.style.display = PremiumLicense.isUnlocked() ? 'none' : 'block';
   }
   window.learningLang = lang;
+   var isEnglish = lang === 'english';
+
+  document.getElementById('mtab-phrases').innerHTML =
+    isEnglish ? '💬<br>ឃ្លាឥតគិតថ្លៃ' : '💬<br>FREE Phrases';
+
+  document.getElementById('mtab-quiz').innerHTML =
+    isEnglish ? '🎯<br>តេស្ត' : '🎯<br>Quiz';
+
+  document.getElementById('mtab-premium').innerHTML =
+    '⭐<br>Premium';
+
+  document.getElementById('mtab-tips').innerHTML =
+    isEnglish ? '💡<br>គន្លឹះ' : '💡<br>Tips';
+
+  document.getElementById('mtab-about').innerHTML =
+    isEnglish ? '❤️<br>អំពីយើង' : '❤️<br>About';
  renderLanguageTips();
   renderQuizLanguage();
   renderFreeCategoryLanguage();
