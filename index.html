@@ -3523,7 +3523,8 @@ console.warn('Failed IDs:', failedIDs.join(', '), 'Error:', firstError);
   checkFreeOffline();
 
   if (new URLSearchParams(window.location.search).get('page') === 'premium') {
-    setLang('khmer');
+    var lang = new URLSearchParams(window.location.search).get('lang');
+setLang(lang === 'english' ? 'english' : 'khmer');
     showMain('premium');
   } else {
     document.getElementById('lang-overlay').style.display = 'flex';
