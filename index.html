@@ -2196,7 +2196,47 @@ document.querySelector('.charity-banner').innerHTML =
 
   document.getElementById('mtab-about').innerHTML =
     isEnglish ? '❤️<br>អំពីយើង' : '❤️<br>About';
- renderLanguageTips();
+ document.querySelector('#premium-area > div > div:nth-child(2)').textContent =
+  isEnglish ? 'Talk Tuk Tuk ពិសេស' : 'Talk Tuk Tuk Premium';
+
+document.querySelector('#premium-area > div > div:nth-child(3)').innerHTML =
+  isEnglish
+    ? 'ដោះសោវីដេអូឃ្លាបន្ថែម ២០០ ឃ្លា<br>សរុប ២៥០ ឃ្លា'
+    : 'Unlock 200 additional video phrases<br>250 video phrases in total';
+
+document.querySelector('#premium-area > div > div:nth-child(4)').innerHTML =
+  isEnglish
+    ? 'ម្នាក់ $4.99 – ១ ឧបករណ៍<br>ពីរនាក់ $7.99 – ២ ឧបករណ៍<div style="font-size:13px;font-weight:400;color:#555;line-height:1.5;margin-top:10px;">ចែករំលែកជាមួយដៃគូ ឬមិត្តភក្តិ ឬរៀនតាមទូរស័ព្ទ កុំព្យូទ័រ ឬថេប្លេតរបស់អ្នក។</div>'
+    : 'Individual $4.99 – 1 device<br>Duo $7.99 – 2 devices<div style="font-size:13px;font-weight:400;color:#555;line-height:1.5;margin-top:10px;">Share with a partner or friend, or learn across your own mobile, laptop or tablet.</div>';
+
+document.querySelector('#premium-area button').textContent =
+  isEnglish ? '⭐ ដោះសោឃ្លាពិសេស' : '⭐ Unlock Premium';
+
+document.querySelector('#premium-area > div > div:last-child').textContent =
+  isEnglish
+    ? 'ប្រើបានមួយជីវិត • គ្មានការបង់ប្រចាំខែ • គ្មានការផ្សាយពាណិជ្ជកម្ម'
+    : 'Lifetime access • No subscription • No ads';
+
+document.querySelector('#premium-categories button').textContent =
+  isEnglish ? '← ត្រឡប់ក្រោយ' : '← Back';
+
+document.querySelector('#premium-categories > div:first-child > div').textContent =
+  isEnglish ? '⭐ ឃ្លាភាសាអង់គ្លេសពិសេស' : '⭐ Premium Khmer';
+
+document.getElementById('premium-offline-download-btn').textContent =
+  isEnglish
+    ? 'ទាញយកឃ្លាពិសេស ២០០ សម្រាប់ប្រើដោយគ្មានអ៊ីនធឺណិត (355 MB)'
+    : 'Download Premium 200 for Offline Use (355 MB)';
+
+document.querySelector('#premium-categories button[onclick="PremiumUI.showManageDevices()"]').textContent =
+  isEnglish ? '📱 គ្រប់គ្រងឧបករណ៍របស់ខ្ញុំ' : '📱 Manage My Devices';
+
+document.querySelector('#premium-categories > div:last-child > p').textContent =
+  isEnglish
+    ? 'គ្រប់គ្រង ឬប្តូរឧបករណ៍ដែលបានចុះឈ្មោះ'
+    : 'Manage or replace your registered devices';
+
+renderLanguageTips();
   renderQuizLanguage();
   renderFreeCategoryLanguage();
   document.getElementById('lang-overlay').style.display = 'none';
