@@ -3341,7 +3341,25 @@ var quizScore = 0;
 var quizAnswered = false;
 
  var quizMode = 'free';
+function renderQuizLanguage() {
+  var isEnglish = window.learningLang === 'english';
 
+  document.querySelector('#quiz-start .quiz-start-card > div:nth-child(2)').textContent =
+    isEnglish ? 'តេស្តភាសាអង់គ្លេស' : 'Khmer Quiz';
+
+  document.querySelector('#quiz-start .quiz-start-card > p').textContent =
+    isEnglish
+      ? 'សាកល្បងចំណេះដឹងភាសាអង់គ្លេសរបស់អ្នក! ជ្រើសរើសប្រភេទ ឬគ្រប់ប្រភេទ។'
+      : 'Test your Khmer knowledge! Pick a category or go for the mixed challenge.';
+
+  document.getElementById('quiz-mode-free').textContent =
+    isEnglish ? '🆓 តេស្តឥតគិតថ្លៃ' : '🆓 Free Quiz';
+
+  document.getElementById('quiz-mode-premium').textContent =
+    isEnglish ? '⭐ តេស្ត Premium' : '⭐ Premium Quiz';
+
+  showQuizCategories();
+}
 function selectQuizMode(mode) {
 
   if (mode === 'premium' && !PremiumLicense.isUnlocked()) {
