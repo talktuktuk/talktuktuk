@@ -3542,9 +3542,11 @@ function updateCategoryCounts() {
   });
 }
 
-// Start loading
-loadPhrases();
-loadPremiumPhrases();
+// Start loading after all scripts are ready
+window.addEventListener('load', function () {
+  loadPhrases();
+  loadPremiumPhrases();
+});
 // ===== QUIZ =====
 var quizSelectedCat = 'all';
 var quizQuestions = [];
