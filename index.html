@@ -2543,7 +2543,11 @@ function openCategory(cat) {
   // Add back button
   var back = document.createElement('div');
   back.style.cssText = 'margin:12px 12px 4px;';
-  back.innerHTML = '<button class="player-back" style="background:#D32F2F;color:white;border:none;border-radius:20px;padding:14px 24px;font-size:18px;font-weight:800;cursor:pointer;" onclick="closeCategory()">← Categories</button><div style="font-family:Fredoka One,cursive;font-size:18px;color:white;margin-top:8px;padding-left:4px;">' + catLabels[cat] + '</div>';
+  var isEnglish = window.learningLang === 'english';
+var categoryCard = document.querySelector('#phrases-categories .song-item[onclick="openCategory(\'' + cat + '\')"] .song-info-title');
+var categoryTitle = categoryCard ? categoryCard.textContent : catLabels[cat];
+
+back.innerHTML = '<button class="player-back" style="background:#D32F2F;color:white;border:none;border-radius:20px;padding:14px 24px;font-size:18px;font-weight:800;cursor:pointer;" onclick="closeCategory()">' + (isEnglish ? '← ប្រភេទ' : '← Categories') + '</button><div style="font-size:18px;font-weight:900;color:white;margin-top:8px;padding-left:4px;">' + categoryTitle + '</div>';
   phrasesList.appendChild(back);
 
   // Add phrase cards
