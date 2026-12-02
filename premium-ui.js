@@ -696,6 +696,9 @@ const PremiumUI = {
 
   renderPremiumSection: function() {
 
+    const isEnglish = window.learningLang === 'english';
+    const t = (en, km) => isEnglish ? km : en;
+
     if (!PremiumLicense.isEnabled()) {
       return '';
     }
@@ -708,11 +711,11 @@ const PremiumUI = {
           <div style="font-size:42px;">⭐</div>
 
           <div style="font-family:Fredoka One,cursive;font-size:24px;color:#2e7d32;margin:8px 0;">
-            Premium Unlocked
+            ${t('Premium Unlocked', 'បានដោះសោឃ្លាពិសេស')}
           </div>
 
           <div style="font-size:13px;color:#555;">
-            You have access to all Premium phrases.
+            ${t('You have access to all Premium phrases.', 'អ្នកអាចប្រើឃ្លាពិសេសទាំងអស់បាន។')}
           </div>
 
         </div>
@@ -725,26 +728,26 @@ const PremiumUI = {
         <div style="font-size:48px;margin-bottom:10px;">⭐</div>
 
         <div style="font-family:Fredoka One,cursive;font-size:27px;color:#1565C0;margin-bottom:8px;">
-          Talk Tuk Tuk Premium
+          ${t('Talk Tuk Tuk Premium', 'Talk Tuk Tuk ពិសេស')}
         </div>
 
         <div style="font-size:14px;color:#555;line-height:1.6;margin-bottom:15px;">
-          Unlock 200 additional video phrases.
+          ${t('Unlock 200 additional video phrases.', 'ដោះសោវីដេអូឃ្លាបន្ថែម ២០០ ឃ្លា។')}
         </div>
 
         <div style="font-size:18px;font-weight:700;color:#1565C0;margin-bottom:15px;">
-          Individual $4.99 · Duo $7.99
+          ${t('Individual $4.99 · Duo $7.99', 'ម្នាក់ $4.99 · ពីរនាក់ $7.99')}
         </div>
 
         <button
           onclick="PremiumUI.showPaymentPrompt()"
           style="width:100%;background:linear-gradient(135deg,#FFD700,#FFA500);color:white;border:none;border-radius:30px;padding:14px;font-family:Fredoka One,cursive;font-size:17px;font-weight:700;cursor:pointer;"
         >
-          ⭐ Choose Your Premium Package
+          ${t('⭐ Choose Your Premium Package', '⭐ ជ្រើសរើសកញ្ចប់ពិសេសរបស់អ្នក')}
         </button>
 
         <div style="margin-top:12px;font-size:11px;color:#777;">
-          Lifetime access • No subscription • No ads
+          ${t('Lifetime access • No subscription • No ads', 'ប្រើបានមួយជីវិត • គ្មានការបង់ប្រចាំខែ • គ្មានការផ្សាយពាណិជ្ជកម្ម')}
         </div>
 
       </div>
