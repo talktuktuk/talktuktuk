@@ -219,7 +219,20 @@ html, body { font-family: 'Nunito', sans-serif; background: var(--dark); min-hei
 </div>
 
 <div class="app">
+<div id="browser-warning" style="display:none;background:#FFD600;color:#1a1a2e;padding:12px;text-align:center;font-size:14px;font-weight:bold;">
+  ⚠️ For the best experience, please open Talk Tuk Tuk in Google Chrome.
+  <br><br>
+  ដើម្បីប្រើប្រាស់ Talk Tuk Tuk បានល្អបំផុត សូមបើកតាម Google Chrome។
+</div>
 
+<script>
+(function () {
+  var ua = navigator.userAgent;
+  if (/Android/i.test(ua) && /FBAN|FBAV|FB_IAB|FB4A|Messenger/i.test(ua)) {
+    document.getElementById('browser-warning').style.display = 'block';
+  }
+})();
+</script>
 <div class="header">
 
   <!-- LEFT: LOGO -->
