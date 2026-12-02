@@ -2110,6 +2110,33 @@ function setLang(lang) {
     }
   });
 }
+  function renderFreeCategoryLanguage() {
+  var isEnglish = window.learningLang === 'english';
+
+  document.querySelectorAll('#phrases-categories .song-item').forEach(function(card) {
+    var title = card.querySelector('.song-info-title');
+    if (!title) return;
+
+    var subtitle = title.nextElementSibling;
+    if (!subtitle) return;
+
+    if (!title.dataset.english) {
+      title.dataset.english = title.textContent;
+      title.dataset.khmer = subtitle.textContent;
+    }
+
+    title.textContent = isEnglish
+      ? title.dataset.khmer
+      : title.dataset.english;
+
+    subtitle.textContent = isEnglish
+      ? title.dataset.english
+      : title.dataset.khmer;
+
+    subtitle.style.color = '#555';
+    subtitle.style.fontSize = '13px';
+  });
+}
 function renderLanguageTips() {
   var container = document.getElementById('language-tips-content');
   if (!container) return;
