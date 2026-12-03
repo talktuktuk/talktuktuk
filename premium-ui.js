@@ -402,7 +402,7 @@ const PremiumUI = {
 
         <div style="font-size:14px;margin:8px 0 0 24px;">
           ${t('1 device', '១ ឧបករណ៍')}<br>
-          ${t('All 250 phrases', 'ឃ្លាទាំង ២៥០')}<br>
+          ${t('All 250+ phrases', 'ឃ្លាទាំង ២៥០+')}<br>
           ${t('Lifetime access', 'ប្រើបានមួយជីវិត')}
         </div>
 
