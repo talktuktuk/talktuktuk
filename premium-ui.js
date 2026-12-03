@@ -245,7 +245,7 @@ const PremiumUI = {
 
       <strong>${t('Welcome to Talk Tuk Tuk Premium', 'សូមស្វាគមន៍មកកាន់ Talk Tuk Tuk ពិសេស')}</strong>
 
-      <p>${t('Lifetime access to all 250 phrases, interactive quizzes and offline learning.', 'ប្រើប្រាស់ឃ្លាទាំង ២៥០ តេស្ត និងការរៀនដោយគ្មានអ៊ីនធឺណិតបានមួយជីវិត។')}</p>
+      <p>${t('Lifetime access to all 250+ phrases, interactive quizzes and offline learning.', 'ប្រើប្រាស់ឃ្លាទាំង ២៥០+ តេស្ត និងការរៀនដោយគ្មានអ៊ីនធឺណិតបានមួយជីវិត។')}</p>
 
       <strong>${t('Your Personal Recovery Code', 'លេខកូដស្ដារសិទ្ធិផ្ទាល់ខ្លួនរបស់អ្នក')}</strong>
 
