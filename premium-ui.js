@@ -388,7 +388,7 @@ const PremiumUI = {
 
       <h2 style="font-family:Fredoka One,cursive;color:#1565C0;margin:8px 0;">${t('Unlock Premium', 'ដោះសោឃ្លាពិសេស')}</h2>
 
-      <div style="font-size:16px;font-weight:bold;">${t('200 additional video phrases', 'វីដេអូឃ្លាបន្ថែម ២០០ ឃ្លា')}</div>
+      <div style="font-size:16px;font-weight:bold;">${t('200+ additional video phrases', 'វីដេអូឃ្លាបន្ថែម ២០០+ ឃ្លា')}</div>
 
       <p style="font-size:13px;">${t('Choose your Premium package', 'ជ្រើសរើសកញ្ចប់ពិសេសរបស់អ្នក')}</p>
 
