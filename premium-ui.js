@@ -418,7 +418,7 @@ const PremiumUI = {
 
         <div style="font-size:14px;margin:8px 0 0 24px;">
           ${t('Any 2 supported devices', 'ឧបករណ៍ដែលអាចប្រើកម្មវិធីនេះបានចំនួន ២')}<br>
-          ${t('All 250 phrases', 'ឃ្លាទាំង ២៥០')}<br>
+          ${t('All 250+ phrases', 'ឃ្លាទាំង ២៥០+')}
           ${t('Lifetime access', 'ប្រើបានមួយជីវិត')}<br>
 
           <strong style="color:#174B32;">${t('Save $1.99 compared with two Individual plans', 'សន្សំបាន $1.99 បើធៀបនឹងការទិញកញ្ចប់ម្នាក់ចំនួនពីរ')}</strong><br>
