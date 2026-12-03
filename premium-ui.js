@@ -732,7 +732,7 @@ const PremiumUI = {
         </div>
 
         <div style="font-size:14px;color:#555;line-height:1.6;margin-bottom:15px;">
-          ${t('Unlock 200 additional video phrases.', 'ដោះសោវីដេអូឃ្លាបន្ថែម ២០០ ឃ្លា។')}
+          ${t('Unlock 200+ additional video phrases.', 'ដោះសោវីដេអូឃ្លាបន្ថែម ២០០+ ឃ្លា។')}
         </div>
 
         <div style="font-size:18px;font-weight:700;color:#1565C0;margin-bottom:15px;">
