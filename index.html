@@ -947,7 +947,7 @@ var query = rawQuery.length === 1
   var count = 0;
 
   var allSearchPhrases = Object.values(phrases).flat()
-  .concat(Object.values(premiumPhrases).flat());
+  .concat(Object.values(getAudiencePremiumPhrases()).flat());
 
   allSearchPhrases.forEach(function(p) {
 
