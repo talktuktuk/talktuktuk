@@ -2292,10 +2292,9 @@ document.querySelector('#premium-categories button').textContent =
 document.querySelector('#premium-categories > div:first-child > div').textContent =
   isEnglish ? '⭐ ឃ្លាភាសាអង់គ្លេសពិសេស' : '⭐ Premium Khmer';
 
-document.getElementById('premium-offline-download-btn').textContent =
-  isEnglish
-    ? 'ទាញយកឃ្លាពិសេស ២០០+ សម្រាប់ប្រើដោយគ្មានអ៊ីនធឺណិត (387 MB)'
-    : 'Download 200+ Premium Phrases for Offline Use (387 MB)';
+if (PremiumLicense.isUnlocked()) {
+  checkPremiumOffline();
+}
 
 document.querySelector('#premium-categories button[onclick="PremiumUI.showManageDevices()"]').textContent =
   isEnglish ? '📱 គ្រប់គ្រងឧបករណ៍របស់ខ្ញុំ' : '📱 Manage My Devices';
