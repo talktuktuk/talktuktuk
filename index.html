@@ -1059,8 +1059,10 @@ function openPremiumCategory(cat, situation) {
   `;
 
   phrasesList.appendChild(back);
+var visiblePhrases = getAudiencePremiumPhrases()[cat] || [];
+
 var topics = [...new Set(
-  premiumPhrases[cat].map(function(p) {
+  visiblePhrases.map(function(p) {
     return p.situation;
   }).filter(Boolean)
 )];
@@ -1130,7 +1132,7 @@ btn.textContent = window.learningLang === 'english'
 
   list.className = 'song-list';
 
-  premiumPhrases[cat].filter(function(p) {
+  visiblePhrases.filter(function(p) {
   return !situation || p.situation === situation;
 }).forEach(function(p) {
 
