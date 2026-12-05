@@ -3501,7 +3501,7 @@ if (navigator.storage && navigator.storage.persist) {
   var button = document.getElementById('premium-offline-download-btn');
   var status = document.getElementById('premium-offline-download-status');
 
-var allPhrases = Object.values(premiumPhrases).flat();
+var allPhrases = Object.values(getAudiencePremiumPhrases()).flat();
     if (!allPhrases.length) {
     status.textContent = uiText('Please wait for Premium phrases to load.', 'សូមរង់ចាំការផ្ទុកឃ្លាពិសេស។');
     return;
