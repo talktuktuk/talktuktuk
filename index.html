@@ -3758,7 +3758,7 @@ function selectQuizCat(btn) {
   startQuiz();
 }
 function getQuizPhrases() {
-  return quizMode === 'premium' ? premiumPhrases : phrases;
+  return quizMode === 'premium' ? getAudiencePremiumPhrases() : phrases;
 }
 
 function getAllQuizPhrases() {
