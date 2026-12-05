@@ -2984,6 +2984,23 @@ var PREMIUM_CSV_URL = 'https://docs.google.com/spreadsheets/d/1r0zUrrBSaQMlnYqFl
 var PREMIUM_AUDIO_BASE = 'https://raw.githubusercontent.com/Mickalacki/talktuktuk-premium/main/';
   var SHOW_PREMIUM = true;
 var premiumPhrases = {};
+  Object.keys(premiumPhrases).forEach(function(cat) {
+    filtered[cat] = premiumPhrases[cat].filter(function(p) {
+      var audience = (p.audience || '').trim().toLowerCase();
+
+      if (audience === 'english') return isEnglish;
+      if (audience === 'khmer') return !isEnglish;
+
+      if (isEnglish && (cat === 'survival' || cat === 'foodpro')) {
+        return false;
+      }
+
+      return true;
+    });
+  });
+
+  return filtered;
+}
 function parseCSVLine(line) {
   var fields = [];
   var current = '';
