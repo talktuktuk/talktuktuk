@@ -3044,7 +3044,7 @@ function parseCSV(csv) {
   return rows;
 }
 function loadPremiumPhrases() {
-  fetch(PREMIUM_CSV_URL)
+  fetch(PREMIUM_CSV_URL, { cache: 'no-store' })
     .then(function(r) {
       if (!r.ok) throw new Error('Premium CSV failed');
       return r.text();
