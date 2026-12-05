@@ -3751,7 +3751,14 @@ tourism: isEnglish ? '🛺 ការដឹកជញ្ជូន និងទេ�
 
   addButton('all', isEnglish ? '🌟 គ្រប់ប្រភេទ' : '🌟 All Categories');
 
+  var source = getQuizPhrases();
+
   Object.keys(labels).forEach(function(cat) {
+    if (quizMode === 'premium' &&
+        (!source[cat] || !source[cat].length)) {
+      return;
+    }
+
     addButton(cat, labels[cat]);
   });
 }
