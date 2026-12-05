@@ -796,9 +796,11 @@ customer: '🛍️',
 tourism: '🛺'
   };
 
+  var visiblePremium = getAudiencePremiumPhrases();
+
   Object.keys(labels).forEach(function(cat) {
 
-    if (!premiumPhrases[cat] || !premiumPhrases[cat].length) {
+    if (!visiblePremium[cat] || !visiblePremium[cat].length) {
       return;
     }
 
@@ -842,7 +844,7 @@ tourism: '🛺'
           </div>
 
           <div class="song-info-sub">
-            ${premiumPhrases[cat].length} ${isEnglish ? 'ឃ្លាពិសេស' : 'Premium phrases'}
+            ${visiblePremium[cat].length} ${isEnglish ? 'ឃ្លាពិសេស' : 'Premium phrases'}
           </div>
 
         </div>
