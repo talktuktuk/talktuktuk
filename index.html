@@ -2885,7 +2885,8 @@ return;
 } else {
 
   document.getElementById('phrase-video-src').src =
-    baseMediaURL + p.id + '.mp4';
+    baseMediaURL + p.id +
+    (isEnglish && p.id === 'PHR-GRT-001' ? '-EN' : '') + '.mp4';
 }
 
 
