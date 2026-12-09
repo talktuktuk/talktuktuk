@@ -3373,7 +3373,8 @@ async function downloadFreeOffline() {
 
   for (var i = 0; i < allPhrases.length; i++) {
 
-    var url = baseMediaURL + allPhrases[i].id + '.mp4';
+    var url = baseMediaURL + allPhrases[i].id +
+  (window.learningLang === 'english' && allPhrases[i].id === 'PHR-GRT-001' ? '-EN' : '') + '.mp4';
 
     status.textContent =
       uiText('Saving video ' + (i + 1) + ' of ' + allPhrases.length, 'កំពុងរក្សាទុកវីដេអូ ' + (i + 1) + ' នៃ ' + allPhrases.length);
