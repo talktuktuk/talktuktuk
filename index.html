@@ -3910,7 +3910,9 @@ function selectQuizCat(btn) {
   startQuiz();
 }
 function getQuizPhrases() {
-  return quizMode === 'premium' ? getAudiencePremiumPhrases() : phrases;
+  return quizMode === 'premium'
+    ? getAudiencePremiumPhrases()
+    : getAudienceFreePhrases();
 }
 
 function getAllQuizPhrases() {
