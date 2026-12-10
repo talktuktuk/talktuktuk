@@ -60,6 +60,39 @@ html, body { font-family: 'Nunito', sans-serif; background: var(--dark); min-hei
 .main-nav .t-premium.active {
   background: linear-gradient(135deg,#FFD700,#FFA500);
   color: white; }
+  /* 3D MAIN BUTTONS */
+.main-nav {
+  margin-bottom: 6px;
+}
+
+.main-nav .main-tab {
+  background-image: linear-gradient(
+    to bottom,
+    rgba(255,255,255,0.16),
+    rgba(0,0,0,0.12)
+  );
+  box-shadow:
+    0 5px 0 #10101c,
+    0 8px 12px rgba(0,0,0,0.4),
+    inset 0 2px 0 rgba(255,255,255,0.18);
+}
+
+.main-nav .t-premium.active {
+  background: linear-gradient(
+    to bottom, #FFE566, #FFD700, #FFA500
+  );
+  box-shadow:
+    0 5px 0 #B87800,
+    0 8px 12px rgba(0,0,0,0.4),
+    inset 0 2px 0 rgba(255,255,255,0.6);
+}
+
+.main-nav .main-tab:active {
+  transform: translateY(4px);
+  box-shadow:
+    0 1px 0 #10101c,
+    inset 0 2px 4px rgba(0,0,0,0.2);
+}
 /* SECTION PANELS */
 .panel { display: none; }
 .panel.visible { display: block; }
