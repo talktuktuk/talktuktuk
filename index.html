@@ -3078,7 +3078,33 @@ if (isEnglish && Object.values(freeEnglishPhrases).flat().some(function(f) {
       return true;
     });
   });
+if (isEnglish && Object.keys(freeEnglishPhrases).length > 0) {
+  var freeIds = Object.values(freeEnglishPhrases).flat().map(function(p) {
+    return p.id;
+  });
 
+  var categoryMap = {
+    food: 'restaurants',
+    transport: 'tourism',
+    social: 'meeting',
+    days: 'days',
+    funphrases: 'slang'
+  };
+
+  Object.keys(categoryMap).forEach(function(cat) {
+    var target = categoryMap[cat];
+
+    if (!filtered[target]) filtered[target] = [];
+
+    (phrases[cat] || []).forEach(function(p) {
+      if (!freeIds.includes(p.id)) {
+        filtered[target].push(Object.assign({}, p, {
+          englishPremium: true
+        }));
+      }
+    });
+  });
+}
   return filtered;
 }
   
