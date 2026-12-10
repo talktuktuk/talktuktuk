@@ -2373,7 +2373,16 @@ renderLanguageTips();
 }
   function renderFreeCategoryLanguage() {
   var isEnglish = window.learningLang === 'english';
+ var useEnglish = isEnglish &&
+    Object.keys(freeEnglishPhrases).length > 0;
 
+  renderFreeEnglishCategories();
+
+  document.getElementById('free-khmer-category-list').style.display =
+    useEnglish ? 'none' : '';
+
+  document.getElementById('free-english-category-list').style.display =
+    useEnglish ? '' : 'none';
   document.querySelectorAll('#phrases-categories .song-item').forEach(function(card) {
     var title = card.querySelector('.song-info-title');
     if (!title) return;
