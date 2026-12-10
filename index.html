@@ -3462,8 +3462,8 @@ function loadPhrases() {
     var cache = await caches.open('ttt-shell-v1');
 
     for (var i = 0; i < allPhrases.length; i++) {
-      var url = baseMediaURL + allPhrases[i].id +
-  (window.learningLang === 'english' && allPhrases[i].id === 'PHR-GRT-001' ? '-EN' : '') + '.mp4';
+      var url = baseMediaURL +
+  (allPhrases[i].videoFile || allPhrases[i].id + '.mp4');
       var saved = await cache.match(url);
 
       if (!saved) {
