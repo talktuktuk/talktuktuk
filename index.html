@@ -3494,7 +3494,7 @@ async function downloadFreeOffline() {
   var button = document.getElementById('offline-download-btn');
   var status = document.getElementById('offline-download-status');
 
-  var allPhrases = Object.values(phrases).flat();
+  var allPhrases = Object.values(getAudienceFreePhrases()).flat();
 
   if (!allPhrases.length) {
     status.textContent = uiText('Please wait for phrases to load.', 'សូមរង់ចាំការផ្ទុកឃ្លា។');
