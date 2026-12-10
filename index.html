@@ -3875,7 +3875,17 @@ hotels: isEnglish ? '🏨 សណ្ឋាគារ និងសេវាកម�
 customer: isEnglish ? '🛍️ ហាង និងសេវាកម្មអតិថិជន' : '🛍️ Shops & Customer Service',
 tourism: isEnglish ? '🛺 ការដឹកជញ្ជូន និងទេសចរណ៍' : '🛺 Transport & Tourism'
   };
-
+if (isEnglish && Object.keys(freeEnglishPhrases).length > 0) {
+    freeLabels = {
+      basic: '💬 ភាសាអង់គ្លេសប្រចាំថ្ងៃ',
+      restaurants: '🍽️ ភោជនីយដ្ឋាន និងបារ',
+      hotels: '🏨 សណ្ឋាគារ និងសេវាកម្មភ្ញៀវ',
+      customer: '🛍️ ហាង និងសេវាកម្មអតិថិជន',
+      tourism: '🛺 ការដឹកជញ្ជូន និងទេសចរណ៍',
+      meeting: '🤝 ការជួបមនុស្សថ្មី',
+      numbers: '🔢 លេខ'
+    };
+  }
   var labels = quizMode === 'premium' ? premiumLabels : freeLabels;
   grid.innerHTML = '';
 
