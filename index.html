@@ -3625,8 +3625,9 @@ function getVideoVersion(id) {
 var missingCount = 0;
 
 for (var i = 0; i < allPhrases.length; i++) {
-  var url = location.origin +
-    '/premium-offline/' + allPhrases[i].id + '.mp4';
+  var url = allPhrases[i].englishPremium === true
+  ? baseMediaURL + allPhrases[i].id + '.mp4'
+  : location.origin + '/premium-offline/' + allPhrases[i].id + '.mp4';
 
   var saved = await cache.match(url);
   var version = getVideoVersion(allPhrases[i].id);
