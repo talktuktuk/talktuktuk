@@ -3063,7 +3063,11 @@ var premiumPhrases = {};
   Object.keys(premiumPhrases).forEach(function(cat) {
     filtered[cat] = premiumPhrases[cat].filter(function(p) {
       var audience = (p.audience || '').trim().toLowerCase();
-
+if (isEnglish && Object.values(freeEnglishPhrases).flat().some(function(f) {
+  return f.id === p.id;
+})) {
+  return false;
+}
       if (audience === 'english') return isEnglish;
       if (audience === 'khmer') return !isEnglish;
 
