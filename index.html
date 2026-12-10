@@ -3717,6 +3717,19 @@ if (existing && (savedVersion || version === 1)) {
       uiText('Saving Premium video ' + (i + 1) + ' of ' + allPhrases.length, 'កំពុងរក្សាទុកវីដេអូពិសេស ' + (i + 1) + ' នៃ ' + allPhrases.length);
 
     try {
+      if (p.englishPremium === true) {
+  var publicVideo = await fetch(cacheURL, { cache: 'no-store' });
+
+  if (publicVideo.status !== 200) {
+    throw new Error('GitHub video download failed');
+  }
+
+  await cache.put(cacheURL, publicVideo);
+  await cache.put(versionURL, new Response(String(version)));
+
+  downloaded++;
+  continue;
+}
 
 
       var response = await fetch(
