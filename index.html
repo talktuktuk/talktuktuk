@@ -3745,13 +3745,26 @@ if (existing && (savedVersion || version === 1)) {
 
     try {
       if (p.englishPremium === true) {
-  var publicVideo = await fetch(cacheURL, { cache: 'no-store' });
+  for (var attempt = 1; attempt <= 3; attempt++) {
+  try {
+    var publicVideo = await fetch(
+      cacheURL + '?download=' + Date.now(),
+      { cache: 'no-store' }
+    );
 
-  if (publicVideo.status !== 200) {
-    throw new Error('GitHub video download failed');
+    if (publicVideo.status !== 200) {
+      throw new Error('Incomplete GitHub video response');
+    }
+
+    await cache.put(cacheURL, publicVideo);
+    break;
+
+  } catch (error) {
+    if (attempt === 3) throw error;
+
+    await new Promise(resolve => setTimeout(resolve, 1000));
   }
-
-  await cache.put(cacheURL, publicVideo);
+}
   await cache.put(versionURL, new Response(String(version)));
 
   downloaded++;
