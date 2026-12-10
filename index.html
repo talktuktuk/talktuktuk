@@ -3454,7 +3454,7 @@ function loadPhrases() {
   async function checkFreeOffline() {
   var button = document.getElementById('offline-download-btn');
   var status = document.getElementById('offline-download-status');
-  var allPhrases = Object.values(phrases).flat();
+  var allPhrases = Object.values(getAudienceFreePhrases()).flat();
 
   if (!allPhrases.length) return;
 
