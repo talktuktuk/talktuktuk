@@ -3322,8 +3322,17 @@ function buildFreeEnglishPhrases(rows) {
 
     var saved = localStorage.getItem('ttt-free-english-phrases');
 
-    if (saved) {
+   if (saved) {
       freeEnglishPhrases = JSON.parse(saved);
+    }
+  }
+
+  if (window.learningLang === 'english') {
+    renderFreeCategoryLanguage();
+    checkFreeOffline();
+
+    if (PremiumLicense.isUnlocked()) {
+      checkPremiumOffline();
     }
   }
 }
