@@ -947,8 +947,15 @@ var query = rawQuery.length === 1
 
   var count = 0;
 
-  var allSearchPhrases = Object.values(phrases).flat()
-  .concat(Object.values(getAudiencePremiumPhrases()).flat());
+  var freeSearchPhrases = Object.values(getAudienceFreePhrases()).flat();
+
+var allSearchPhrases = freeSearchPhrases.concat(
+  Object.values(getAudiencePremiumPhrases()).flat().filter(function(p) {
+    return !freeSearchPhrases.some(function(f) {
+      return f.id === p.id;
+    });
+  })
+);
 
   allSearchPhrases.forEach(function(p) {
 
