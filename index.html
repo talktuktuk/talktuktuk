@@ -3185,6 +3185,44 @@ function buildFreeEnglishPhrases(rows) {
 
   return built;
 }
+  async function loadFreeEnglishPhrases() {
+  try {
+    var response = await fetch(FREE_ENGLISH_CSV_URL, {
+      cache: 'no-store'
+    });
+
+    if (!response.ok) {
+      throw new Error('Free English CSV failed');
+    }
+
+    var csv = await response.text();
+    var loaded = buildFreeEnglishPhrases(parseCSV(csv));
+
+    var total = Object.values(loaded).flat().length;
+
+    if (total !== 50) {
+      throw new Error('Expected 50 phrases, found ' + total);
+    }
+
+    freeEnglishPhrases = loaded;
+
+    localStorage.setItem(
+      'ttt-free-english-phrases',
+      JSON.stringify(loaded)
+    );
+
+    console.log('FREE ENGLISH TOTAL:', total);
+
+  } catch (error) {
+    console.warn('Free English load failed:', error.message);
+
+    var saved = localStorage.getItem('ttt-free-english-phrases');
+
+    if (saved) {
+      freeEnglishPhrases = JSON.parse(saved);
+    }
+  }
+}
 function buildPhrasesFromCSV(rows) {
   var built = {};
   // Map all possible category names from the sheet
