@@ -3150,7 +3150,14 @@ checkPremiumOffline();
 });
 }
 var freeEnglishPhrases = {};
+function getAudienceFreePhrases() {
+  if (window.learningLang === 'english' &&
+      Object.keys(freeEnglishPhrases).length > 0) {
+    return freeEnglishPhrases;
+  }
 
+  return phrases;
+}
 function buildFreeEnglishPhrases(rows) {
   var built = {};
 
