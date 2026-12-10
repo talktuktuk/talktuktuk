@@ -3794,22 +3794,20 @@ device_id: PremiumLicense.getDeviceId()
         throw new Error('Could not get Premium video link');
       }
 
-var videoResponse;
-
 for (var attempt = 1; attempt <= 3; attempt++) {
   try {
-    videoResponse = await fetch(result.url, {
+    var videoResponse = await fetch(result.url, {
       cache: 'no-store'
     });
 
-    if (!videoResponse.ok) {
+    if (videoResponse.status !== 200) {
       throw new Error('HTTP ' + videoResponse.status);
     }
 
+    await cache.put(cacheURL, videoResponse);
     break;
 
   } catch (error) {
-
     if (attempt === 3) {
       throw new Error('VIDEO DOWNLOAD: ' + error.message);
     }
@@ -3820,11 +3818,6 @@ for (var attempt = 1; attempt <= 3; attempt++) {
     await new Promise(resolve => setTimeout(resolve, 2000));
   }
 }
-      if (!videoResponse.ok) {
-        throw new Error('Video download failed');
-      }
-
-      await cache.put(cacheURL, videoResponse);
 
 await cache.put(versionURL, new Response(String(version)));
 
