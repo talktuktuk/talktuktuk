@@ -3701,8 +3701,9 @@ var firstError = '';
 
     var p = allPhrases[i];
 
-    var cacheURL = location.origin +
-      '/premium-offline/' + p.id + '.mp4';
+    var cacheURL = p.englishPremium === true
+  ? baseMediaURL + p.id + '.mp4'
+  : location.origin + '/premium-offline/' + p.id + '.mp4';
 var version = getVideoVersion(p.id);
 var versionURL = cacheURL + '?version=' + version;
     var existing = await cache.match(cacheURL);
