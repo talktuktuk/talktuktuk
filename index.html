@@ -2331,6 +2331,46 @@ renderLanguageTips();
     }
   });
 }
+  function renderFreeEnglishCategories() {
+  var container = document.getElementById('free-english-category-list');
+
+  var categories = [
+    ['basic', '💬', '#FFD600', 'ភាសាអង់គ្លេសប្រចាំថ្ងៃ', 'Basic Everyday English'],
+    ['restaurants', '🍽️', '#FF8F00', 'ភោជនីយដ្ឋាន និងបារ', 'Restaurants & Bars'],
+    ['hotels', '🏨', '#1565C0', 'សណ្ឋាគារ និងសេវាកម្មភ្ញៀវ', 'Hotels & Guest Services'],
+    ['customer', '🛍️', '#2E7D32', 'ហាង និងសេវាកម្មអតិថិជន', 'Shops & Customer Service'],
+    ['tourism', '🛺', '#00838F', 'ការដឹកជញ្ជូន និងទេសចរណ៍', 'Transport & Tourism'],
+    ['meeting', '🤝', '#AD1457', 'ការជួបមនុស្សថ្មី', 'Meeting People'],
+    ['numbers', '🔢', '#6A1B9A', 'លេខ', 'Numbers']
+  ];
+
+  container.innerHTML = '';
+
+  categories.forEach(function(c) {
+    var items = freeEnglishPhrases[c[0]] || [];
+    if (!items.length) return;
+
+    var card = document.createElement('div');
+    card.className = 'song-item';
+    card.setAttribute('onclick', "openCategory('" + c[0] + "')");
+
+    card.innerHTML =
+      '<div class="song-item-header">' +
+      '<div class="song-badge badge-kids" style="background:' +
+      c[2] + ';font-size:22px;width:44px;height:44px;">' +
+      c[1] + '</div>' +
+      '<div>' +
+      '<div class="song-info-title" style="font-family:Arial,sans-serif;font-weight:900;">' +
+      c[3] + '</div>' +
+      '<div style="font-size:13px;color:#555;">' +
+      c[4] + '</div>' +
+      '<div class="song-info-sub">' +
+      items.length + ' ឃ្លា</div>' +
+      '</div><div class="song-arrow">▶</div></div>';
+
+    container.appendChild(card);
+  });
+}
   function renderFreeCategoryLanguage() {
   var isEnglish = window.learningLang === 'english';
 
