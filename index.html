@@ -2775,7 +2775,7 @@ back.innerHTML = '<button class="player-back" style="background:#D32F2F;color:wh
   var list = document.createElement('div');
   list.className = 'song-list';
   list.id = 'phrase-cards';
-  var items = phrases[cat];
+  var items = getAudienceFreePhrases()[cat] || [];
   items.forEach(function(p) {
     var div = document.createElement('div');
     div.className = 'song-item';
