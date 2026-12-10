@@ -3148,7 +3148,43 @@ checkPremiumOffline();
   }
 });
 }
+var freeEnglishPhrases = {};
 
+function buildFreeEnglishPhrases(rows) {
+  var built = {};
+
+  var catMap = {
+    'Basic Everyday English': 'basic',
+    'Restaurants & Bars': 'restaurants',
+    'Hotels & Guest Services': 'hotels',
+    'Shops & Customer Service': 'customer',
+    'Transport & Tourism': 'tourism',
+    'Meeting People': 'meeting',
+    'Numbers': 'numbers'
+  };
+
+  rows.forEach(function(row) {
+    if (!row.PhraseID || !row.English || !row.VideoFile) return;
+
+    var cat = catMap[(row.Category || '').trim()];
+    if (!cat) return;
+
+    if (!built[cat]) built[cat] = [];
+
+    built[cat].push({
+      id: row.PhraseID.trim(),
+      english: row.English.trim(),
+      khmer: (row.Khmer || '').trim(),
+      phonetic: (row.KhmerPhonetic || '').trim(),
+      icon: (row.Icon || '').trim(),
+      situation: (row.Situation || '').trim(),
+      videoFile: row.VideoFile.trim(),
+      freeEnglish: true
+    });
+  });
+
+  return built;
+}
 function buildPhrasesFromCSV(rows) {
   var built = {};
   // Map all possible category names from the sheet
