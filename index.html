@@ -2867,6 +2867,10 @@ function closeCategory() {
 }
 
 async function openPhrase(p) {
+  if (p.englishPremium === true && !PremiumLicense.isUnlocked()) {
+    PremiumUI.showPaymentPrompt();
+    return;
+  }
   document.getElementById('phrases-list').style.display = 'none';
   document.getElementById('premium-categories').style.display = 'none';
   var isEnglish = window.learningLang === 'english';
