@@ -127,7 +127,23 @@ html, body { font-family: 'Nunito', sans-serif; background: var(--dark); min-hei
 .song-item { background: white; border-radius: 14px; overflow: hidden; box-shadow: 0 3px 16px rgba(0,0,0,0.3); cursor: pointer; transition: transform 0.15s; }
 .song-item:active { transform: scale(0.98); }
 .song-item-header { display: flex; align-items: center; gap: 10px; padding: 14px 16px; }
-.song-badge { width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Fredoka One', cursive; font-size: 16px; color: var(--dark); flex-shrink: 0; }
+  .song-badge {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Fredoka One', cursive;
+  font-size: 22px;
+  color: var(--dark);
+  flex-shrink: 0;
+  box-shadow:
+    0 4px 0 rgba(0,0,0,0.25),
+    0 6px 8px rgba(0,0,0,0.2),
+    inset 0 3px 4px rgba(255,255,255,0.7);
+  text-shadow: 0 3px 3px rgba(0,0,0,0.35);
+}
 .badge-khmer { background: var(--yellow); }
 .badge-kids { background: #69F0AE; }
 .badge-comedy { background: #FF80AB; }
