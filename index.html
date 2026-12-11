@@ -914,7 +914,25 @@ function openPremiumCategories() {
     searchPremiumPhrases(this.value);
   };
 
-  list.appendChild(searchBox);
+  var searchRow = document.createElement('div');
+searchRow.id = 'premium-search-row';
+searchRow.style.cssText =
+  'display:flex;align-items:stretch;gap:10px;margin-bottom:18px;';
+
+searchBox.style.marginBottom = '0';
+searchBox.style.flex = '1';
+searchBox.style.minWidth = '0';
+
+var micButton = document.createElement('button');
+micButton.type = 'button';
+micButton.textContent = '🎤';
+micButton.setAttribute('aria-label', 'Voice search');
+micButton.style.cssText =
+  'width:55px;flex-shrink:0;border:2px solid #FFD600;border-radius:12px;background:linear-gradient(#FFE766,#FFB300);font-size:25px;cursor:pointer;box-shadow:0 5px 0 #B89A00,0 8px 12px rgba(0,0,0,0.35);';
+
+searchRow.appendChild(searchBox);
+searchRow.appendChild(micButton);
+list.appendChild(searchRow);
 
   var labels = {
     survival: 'Cambodia Survival Kit',
