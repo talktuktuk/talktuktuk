@@ -1105,7 +1105,7 @@ var query = rawQuery.length === 1
   if (oldResults) oldResults.remove();
 
   Array.from(list.children).forEach(function(el) {
-    if (el.tagName !== 'INPUT') {
+    if (el.tagName !== 'INPUT' && el.id !== 'premium-search-row') {
       el.style.display = query ? 'none' : '';
     }
   });
