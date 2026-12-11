@@ -1173,7 +1173,7 @@ var query = rawQuery.length === 1
   results.id = 'premium-search-results';
 
   var count = 0;
-
+var seenKhmer = new Set();
   var freeSearchPhrases = Object.values(getAudienceFreePhrases()).flat();
 
 var allSearchPhrases = freeSearchPhrases.concat(
