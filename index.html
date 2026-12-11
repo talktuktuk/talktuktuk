@@ -947,7 +947,8 @@ micButton.onclick = function() {
   : 'en-GB';
   recognition.continuous = false;
   recognition.interimResults = false;
-
+var voiceResultReceived = false;
+var voiceErrorReceived = false;
   recognition.onstart = function() {
     micButton.textContent = '🔴';
     micButton.disabled = true;
