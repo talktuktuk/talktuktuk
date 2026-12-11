@@ -1202,7 +1202,21 @@ var matched = rawQuery.length === 1
       });
     });
 
-if (/[\u1780-\u17ff]/.test(rawQuery)) { matched = (p.khmer || '').replace(/\s/g,'').includes(rawQuery.replace(/\s/g,'')); }
+if (/[\u1780-\u17ff]/.test(rawQuery)) {
+  var segmenter = new Intl.Segmenter('km', {
+    granularity: 'word'
+  });
+
+  var khmerWords = Array.from(
+    segmenter.segment(p.khmer || '')
+  ).map(function(s) {
+    return s.segment;
+  });
+
+  matched = khmerWords.includes(rawQuery.trim()) ||
+    (p.khmer || '').replace(/\s/g, '') ===
+    rawQuery.replace(/\s/g, '');
+}
 if (!matched) return;
 
       count++;
