@@ -958,9 +958,30 @@ micButton.onclick = function() {
     searchPremiumPhrases(searchBox.value);
   };
 
-  recognition.onerror = function() {
-    alert('Voice search failed. Please try again.');
-  };
+  recognition.onerror = function(event) {
+  if (event.error === 'not-allowed' ||
+      event.error === 'service-not-allowed') {
+    alert(uiText(
+      'Please allow microphone access in your settings.',
+      'សូមអនុញ្ញាតឱ្យប្រើមីក្រូហ្វូនក្នុងការកំណត់។'
+    ));
+  } else if (event.error === 'no-speech') {
+    alert(uiText(
+      'No speech detected. Please try again.',
+      'មិនឮសំឡេងទេ។ សូមព្យាយាមម្តងទៀត។'
+    ));
+  } else if (event.error === 'network') {
+    alert(uiText(
+      'Please check your internet connection.',
+      'សូមពិនិត្យការតភ្ជាប់អ៊ីនធឺណិតរបស់អ្នក។'
+    ));
+  } else {
+    alert(uiText(
+      'Voice search unavailable. Please type your search.',
+      'មិនអាចស្វែងរកដោយសំឡេងបានទេ។ សូមវាយពាក្យស្វែងរក។'
+    ));
+  }
+};
 
   recognition.onend = function() {
     micButton.textContent = '🎤';
