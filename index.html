@@ -929,7 +929,42 @@ micButton.textContent = '🎤';
 micButton.setAttribute('aria-label', 'Voice search');
 micButton.style.cssText =
   'width:55px;flex-shrink:0;border:2px solid #FFD600;border-radius:12px;background:linear-gradient(#FFE766,#FFB300);font-size:25px;cursor:pointer;box-shadow:0 5px 0 #B89A00,0 8px 12px rgba(0,0,0,0.35);';
+micButton.onclick = function() {
+  var SpeechRecognition =
+    window.SpeechRecognition || window.webkitSpeechRecognition;
 
+  if (!SpeechRecognition) {
+    alert('Voice search is not supported on this browser.');
+    return;
+  }
+
+  var recognition = new SpeechRecognition();
+
+  recognition.lang = 'en-GB';
+  recognition.continuous = false;
+  recognition.interimResults = false;
+
+  recognition.onstart = function() {
+    micButton.textContent = '🔴';
+    micButton.disabled = true;
+  };
+
+  recognition.onresult = function(event) {
+    searchBox.value = event.results[0][0].transcript;
+    searchPremiumPhrases(searchBox.value);
+  };
+
+  recognition.onerror = function() {
+    alert('Voice search failed. Please try again.');
+  };
+
+  recognition.onend = function() {
+    micButton.textContent = '🎤';
+    micButton.disabled = false;
+  };
+
+  recognition.start();
+};
 searchRow.appendChild(searchBox);
 searchRow.appendChild(micButton);
 list.appendChild(searchRow);
