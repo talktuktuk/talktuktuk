@@ -940,7 +940,9 @@ micButton.onclick = function() {
 
   var recognition = new SpeechRecognition();
 
-  recognition.lang = 'en-GB';
+  recognition.lang = window.learningLang === 'english'
+  ? 'km-KH'
+  : 'en-GB';
   recognition.continuous = false;
   recognition.interimResults = false;
 
