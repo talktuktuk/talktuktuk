@@ -987,9 +987,16 @@ var voiceErrorReceived = false;
 };
 
   recognition.onend = function() {
-    micButton.textContent = '🎤';
-    micButton.disabled = false;
-  };
+  micButton.textContent = '🎤';
+  micButton.disabled = false;
+
+  if (!voiceResultReceived && !voiceErrorReceived) {
+    alert(uiText(
+      'No speech detected. Please try again.',
+      'មិនឮសំឡេងទេ។ សូមព្យាយាមម្តងទៀត។'
+    ));
+  }
+};
 
   recognition.start();
 };
