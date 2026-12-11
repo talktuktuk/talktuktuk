@@ -961,6 +961,7 @@ var voiceErrorReceived = false;
   };
 
   recognition.onerror = function(event) {
+    voiceErrorReceived = true;
   if (event.error === 'not-allowed' ||
       event.error === 'service-not-allowed') {
     alert(uiText(
