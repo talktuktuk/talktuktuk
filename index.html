@@ -970,7 +970,18 @@ var voiceErrorReceived = false;
   };
 
   recognition.onerror = function(event) {
+    if (voiceErrorReceived) return;
     voiceErrorReceived = true;
+    micButton.textContent = '🎤';
+    micButton.disabled = false;
+
+    if (!navigator.onLine) {
+      alert(uiText(
+        'Please check your internet connection.',
+        'សូមពិនិត្យការតភ្ជាប់អ៊ីនធឺណិតរបស់អ្នក។'
+      ));
+      return;
+    }
   if (event.error === 'not-allowed' ||
       event.error === 'service-not-allowed') {
     alert(uiText(
