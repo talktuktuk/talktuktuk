@@ -977,6 +977,11 @@ var voiceErrorReceived = false;
       'Please allow microphone access in your settings.',
       'សូមអនុញ្ញាតឱ្យប្រើមីក្រូហ្វូនក្នុងការកំណត់។'
     ));
+  } else if (event.error === 'no-speech' && !navigator.onLine) {
+    alert(uiText(
+      'Please check your internet connection.',
+      'សូមពិនិត្យការតភ្ជាប់អ៊ីនធឺណិតរបស់អ្នក។'
+    ));
   } else if (event.error === 'no-speech') {
     alert(uiText(
       'No speech detected. Please try again.',
