@@ -1005,10 +1005,17 @@ var voiceErrorReceived = false;
   micButton.disabled = false;
 
   if (!voiceResultReceived && !voiceErrorReceived) {
-    alert(uiText(
-      'No speech detected. Please try again.',
-      'មិនឮសំឡេងទេ។ សូមព្យាយាមម្តងទៀត។'
-    ));
+    if (!navigator.onLine) {
+      alert(uiText(
+        'Please check your internet connection.',
+        'សូមពិនិត្យការតភ្ជាប់អ៊ីនធឺណិតរបស់អ្នក។'
+      ));
+    } else {
+      alert(uiText(
+        'No speech detected. Please try again.',
+        'មិនឮសំឡេងទេ។ សូមព្យាយាមម្តងទៀត។'
+      ));
+    }
   }
 };
 
