@@ -1007,6 +1007,27 @@ var voiceErrorReceived = false;
   }
 };
 
+  var voiceTimeout = setTimeout(function() {
+    if (!voiceResultReceived && !voiceErrorReceived) {
+      voiceErrorReceived = true;
+      micButton.textContent = '🎤';
+      micButton.disabled = false;
+
+      recognition.abort();
+
+      alert(uiText(
+        'Voice search timed out. Please try again or type your search.',
+        'ការស្វែងរកដោយសំឡេងអស់ពេល។ សូមព្យាយាមម្តងទៀត ឬវាយពាក្យស្វែងរក។'
+      ));
+    }
+  }, 15000);
+
+  var originalOnEnd = recognition.onend;
+  recognition.onend = function() {
+    clearTimeout(voiceTimeout);
+    originalOnEnd();
+  };
+
   recognition.start();
 };
 searchRow.appendChild(searchBox);
