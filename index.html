@@ -930,6 +930,15 @@ micButton.setAttribute('aria-label', 'Voice search');
 micButton.style.cssText =
   'width:55px;flex-shrink:0;border:2px solid #FFD600;border-radius:12px;background:linear-gradient(#FFE766,#FFB300);font-size:25px;cursor:pointer;box-shadow:0 5px 0 #B89A00,0 8px 12px rgba(0,0,0,0.35);';
 micButton.onclick = function() {
+  if (!navigator.onLine) {
+    micButton.textContent = '🎤';
+    micButton.disabled = false;
+    alert(uiText(
+      'Voice search requires internet. Please type your search.',
+      'ការស្វែងរកដោយសំឡេងត្រូវការអ៊ីនធឺណិត។ សូមវាយពាក្យស្វែងរក។'
+    ));
+    return;
+  }
   searchBox.value = '';
   searchPremiumPhrases('');
   var SpeechRecognition =
