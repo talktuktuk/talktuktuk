@@ -959,7 +959,7 @@ micButton.style.cssText =
 var voiceResultReceived = false;
 var voiceErrorReceived = false;
   recognition.onstart = function() {
-    micButton.textContent = '🔴';
+    micButton.innerHTML = '<span style="display:inline-block;width:22px;height:22px;border-radius:50%;background:#FF0000;"></span>';
     micButton.disabled = true;
   };
 
