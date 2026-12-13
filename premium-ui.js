@@ -555,73 +555,7 @@ subscribeButton.onclick = async function() {
   }
 };
 
-const subscribeButton = content.querySelector('#ttt-subscribe-email');
-const subscribeMessage = content.querySelector('#ttt-subscribe-message');
 
-subscribeButton.onclick = async function() {
-
-  const email = content.querySelector('#ttt-purchase-email').value.trim();
-  const consent = content.querySelector('#ttt-marketing-consent').checked;
-
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254) {
-    subscribeMessage.style.color = '#C62828';
-    subscribeMessage.textContent = t(
-      'Please enter a valid email address.',
-      'សូមបញ្ចូលអាសយដ្ឋានអ៊ីមែលត្រឹមត្រូវ។'
-    );
-    return;
-  }
-
-  if (!consent) {
-    subscribeMessage.style.color = '#C62828';
-    subscribeMessage.textContent = t(
-      'Please tick the consent box.',
-      'សូមធីកប្រអប់យល់ព្រម។'
-    );
-    return;
-  }
-
-  subscribeButton.disabled = true;
-  subscribeMessage.style.color = '#555';
-  subscribeMessage.textContent = t(
-    'Subscribing...',
-    'កំពុងចុះឈ្មោះ...'
-  );
-
-  try {
-
-    const { data, error } = await supabaseClient.functions.invoke(
-      'subscribe-email',
-      {
-        body: {
-          email: email,
-          marketing_consent: true
-        }
-      }
-    );
-
-    if (error || !data?.success) {
-      throw new Error('Subscription failed');
-    }
-
-    subscribeMessage.style.color = '#156534';
-    subscribeMessage.textContent = t(
-      '✓ Thank you for subscribing!',
-      '✓ អរគុណសម្រាប់ការចុះឈ្មោះ!'
-    );
-
-  } catch {
-
-    subscribeMessage.style.color = '#C62828';
-    subscribeMessage.textContent = t(
-      'Unable to subscribe. Please try again.',
-      'មិនអាចចុះឈ្មោះបានទេ។ សូមព្យាយាមម្តងទៀត។'
-    );
-
-  } finally {
-    subscribeButton.disabled = false;
-  }
-};
 
     const buyButton = content.querySelector('#ttt-buy-premium');
     const message = content.querySelector('#ttt-purchase-message');
