@@ -452,6 +452,12 @@ const PremiumUI = {
 
         <div style="font-size:12px;color:#666;margin-top:6px;">${t('No spam. Unsubscribe at any time.', 'គ្មានអ៊ីមែលរំខាន។ អាចឈប់ទទួលព័ត៌មានបានគ្រប់ពេល។')}</div>
 
+<button type="button" id="ttt-subscribe-email" style="width:100%;background:#156534;color:white;border:0;border-radius:10px;padding:12px;font-size:15px;font-weight:bold;cursor:pointer;margin-top:10px;">
+  ${t('Subscribe to Updates', 'ចុះឈ្មោះទទួលព័ត៌មានថ្មីៗ')}
+</button>
+
+<div id="ttt-subscribe-message" role="status" style="font-size:13px;margin-top:8px;text-align:center;"></div>
+
       </div>
 
       <button type="button" id="ttt-buy-premium" style="width:100%;background:#FFD600;color:#1a1a2e;border:0;border-radius:30px;padding:14px;font-family:Fredoka One,cursive;font-size:18px;cursor:pointer;margin-top:14px;">${t('Proceed to Payment', 'បន្តទៅការទូទាត់ប្រាក់')} – $4.99</button>
