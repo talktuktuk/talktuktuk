@@ -2337,6 +2337,8 @@ var tabs = ['phrases','quiz','premium','tips','about'];
   });
   // Reset phrases view when switching to phrases tab
   if (tab === 'phrases') {
+    window.tttFromSearch = false;
+    document.getElementById('premium-categories').style.display = 'none';
     document.getElementById('phrases-categories').style.display = 'block';
     document.getElementById('phrases-list').style.display = 'none';
     document.getElementById('phrase-player').style.display = 'none';
