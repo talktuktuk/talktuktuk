@@ -2345,6 +2345,10 @@ var tabs = ['phrases','quiz','premium','tips','about'];
     var pv = document.getElementById('phrase-video');
     if (pv) pv.pause();
   }
+   // Reset Language Tips when switching to tips tab
+  if (tab === 'tips') {
+    renderLanguageTips();
+  }
   // Reset quiz when switching to quiz tab
   if (tab === 'quiz') {
     document.getElementById('quiz-start').style.display = 'block';
