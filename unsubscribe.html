@@ -67,6 +67,12 @@ button:disabled {
 </div>
 
 <script>
+  if (new URLSearchParams(location.search).get('success') === 'true') {
+  document.querySelector('.card h2').textContent = 'Successfully Unsubscribed';
+  document.querySelector('.card p').textContent = 'You will no longer receive Talk Tuk Tuk email updates.';
+  document.getElementById('unsubscribe-form').style.display = 'none';
+  document.getElementById('message').textContent = 'Thank you for supporting Talk Tuk Tuk!';
+}
 const token = new URLSearchParams(location.search).get('token');
 
 if (token && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(token)) {
@@ -75,7 +81,7 @@ if (token && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.t
     'https://nlssajffnpzhiqfgsxye.supabase.co/functions/v1/unsubscribe-email?token='
     + encodeURIComponent(token);
 
-} else {
+} else if (new URLSearchParams(location.search).get('success') !== 'true') {
 
   document.getElementById('confirm-button').disabled = true;
   document.getElementById('message').textContent =
