@@ -538,8 +538,8 @@ subscribeButton.onclick = async function() {
 
     subscribeMessage.style.color = '#156534';
     subscribeMessage.textContent = t(
-      '✓ Thank you for subscribing!',
-      '✓ អរគុណសម្រាប់ការចុះឈ្មោះ!'
+      '✓ Thank you! Your request has been received.',
+      '✓ អរគុណ! យើងបានទទួលសំណើរបស់អ្នកហើយ។'
     );
 
   } catch {
@@ -554,7 +554,6 @@ subscribeButton.onclick = async function() {
     subscribeButton.disabled = false;
   }
 };
-
 
 
     const buyButton = content.querySelector('#ttt-buy-premium');
