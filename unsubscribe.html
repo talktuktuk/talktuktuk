@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Talk Tuk Tuk – Unsubscribe</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f5f5f5;
+  text-align: center;
+  padding: 25px;
+}
+.card {
+  max-width: 400px;
+  margin: 40px auto;
+  background: white;
+  padding: 25px;
+  border-radius: 20px;
+  box-shadow: 0 4px 15px rgba(0,0,0,.15);
+}
+button {
+  background: #156534;
+  color: white;
+  padding: 15px;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  width: 100%;
+}
+button:disabled {
+  opacity: .5;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+  <img src="NEW_TTT_LOGO.png" alt="Talk Tuk Tuk" width="110">
+
+  <h2>Unsubscribe from Email Updates</h2>
+
+  <p>Would you like to stop receiving Talk Tuk Tuk email updates?</p>
+
+  <p>This will not affect your Premium access.</p>
+
+  <form id="unsubscribe-form" method="POST">
+    <button id="confirm-button" type="submit">
+      Confirm Unsubscribe
+    </button>
+  </form>
+
+  <p id="message"></p>
+
+  <p>
+    <a href="https://talktuktuk.github.io/talktuktuk/">
+      Back to Talk Tuk Tuk
+    </a>
+  </p>
+
+</div>
+
+<script>
+const token = new URLSearchParams(location.search).get('token');
+
+if (token && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(token)) {
+
+  document.getElementById('unsubscribe-form').action =
+    'https://nlssajffnpzhiqfgsxye.supabase.co/functions/v1/unsubscribe-email?token='
+    + encodeURIComponent(token);
+
+} else {
+
+  document.getElementById('confirm-button').disabled = true;
+  document.getElementById('message').textContent =
+    'Invalid unsubscribe link.';
+
+}
+</script>
+
+</body>
+</html>
