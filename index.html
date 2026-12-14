@@ -1091,7 +1091,8 @@ searchRow.appendChild(searchBox);
 searchRow.appendChild(micButton);
 list.appendChild(searchRow);
 
-  var labels = {
+ var labels = {
+    essential: 'Essential Words',
     survival: 'Cambodia Survival Kit',
     bar: 'Nightlife & Bar Survival',
     meeting: 'Meeting People',
@@ -1102,13 +1103,14 @@ list.appendChild(searchRow);
     slang: 'Expressions & Slang',
     weather: 'Outdoors & Nature',
     extras: 'Useful Extras',
-restaurants: 'Restaurants & Bars',
-hotels: 'Hotels & Guest Services',
-customer: 'Shops & Customer Service',
-tourism: 'Transport & Tourism'
+    restaurants: 'Restaurants & Bars',
+    hotels: 'Hotels & Guest Services',
+    customer: 'Shops & Customer Service',
+    tourism: 'Transport & Tourism'
   };
 
   var khmerLabels = {
+    essential: 'ពាក្យចាំបាច់',
     survival: 'ឃ្លាចាំបាច់',
     bar: 'បារ និងការកម្សាន្តពេលរាត្រី',
     meeting: 'ការជួបមនុស្សថ្មី',
@@ -1119,13 +1121,14 @@ tourism: 'Transport & Tourism'
     slang: 'ឃ្លាប្រចាំថ្ងៃ និងពាក្យស្លែង',
     weather: 'ខាងក្រៅ និងធម្មជាតិ',
     extras: 'ឃ្លាមានប្រយោជន៍ផ្សេងទៀត',
-restaurants: 'ភោជនីយដ្ឋាន និងបារ',
-hotels: 'សណ្ឋាគារ និងសេវាកម្មភ្ញៀវ',
-customer: 'ហាង និងសេវាកម្មអតិថិជន',
-tourism: 'ការដឹកជញ្ជូន និងទេសចរណ៍'
+    restaurants: 'ភោជនីយដ្ឋាន និងបារ',
+    hotels: 'សណ្ឋាគារ និងសេវាកម្មភ្ញៀវ',
+    customer: 'ហាង និងសេវាកម្មអតិថិជន',
+    tourism: 'ការដឹកជញ្ជូន និងទេសចរណ៍'
   };
 
   var icons = {
+    essential: '🧩',
     survival: '🛺',
     bar: '🍻',
     meeting: '🤝',
@@ -1136,12 +1139,11 @@ tourism: 'ការដឹកជញ្ជូន និងទេសចរណ៍'
     slang: '😎',
     weather: '🌴',
     extras: '🔧',
-restaurants: '🍽️',
-hotels: '🏨',
-customer: '🛍️',
-tourism: '🛺'
+    restaurants: '🍽️',
+    hotels: '🏨',
+    customer: '🛍️',
+    tourism: '🛺'
   };
-
   var visiblePremium = getAudiencePremiumPhrases();
 
   Object.keys(labels).forEach(function(cat) {
