@@ -158,8 +158,37 @@ html, body { font-family: 'Nunito', sans-serif; background: var(--dark); min-hei
 
 /* SONG LIST */
 .song-list { margin: 12px 12px 0; display: flex; flex-direction: column; gap: 10px; }
-.song-item { background: white; border-radius: 14px; overflow: hidden; box-shadow: 0 3px 16px rgba(0,0,0,0.3); cursor: pointer; transition: transform 0.15s; }
-.song-item:active { transform: scale(0.98); }
+.song-item {
+  background: linear-gradient(180deg,#FFFFFF,#F7F8FC,#E2E5ED);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow:
+    0 5px 0 #A8AFBD,
+    0 8px 12px rgba(0,0,0,0.35),
+    inset 0 3px 4px rgba(255,255,255,0.9);
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.song-item:active {
+  transform: translateY(4px);
+  box-shadow:
+    0 1px 0 #A8AFBD,
+    0 2px 4px rgba(0,0,0,0.25);
+}
+
+/* SOFTER 3D PHRASE CARDS */
+#phrase-cards .song-item {
+  box-shadow:
+    0 3px 0 #A8AFBD,
+    0 5px 8px rgba(0,0,0,0.25),
+    inset 0 2px 3px white;
+}
+
+#phrase-cards .song-item:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.25);
+}
 .song-item-header { display: flex; align-items: center; gap: 10px; padding: 14px 16px; }
   .song-badge {
   width: 38px;
