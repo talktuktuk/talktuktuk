@@ -1545,9 +1545,10 @@ btn.textContent = window.learningLang === 'english'
 }
   var list = document.createElement('div');
 
-  list.className = 'song-list';
+list.className = 'song-list';
+list.id = 'phrase-cards';
 
-  visiblePhrases.filter(function(p) {
+visiblePhrases.filter(function(p) {
   return !situation || p.situation === situation;
 }).forEach(function(p) {
 
