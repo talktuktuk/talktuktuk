@@ -3189,7 +3189,7 @@ examples: [
             <div style="background:white;border-radius:8px;padding:12px;margin:10px 0;text-align:center;">
               <div style="font-size:20px;color:#156534;">${ex[0]}</div>
               ${ex[1] ? '<div style="font-size:16px;color:#555;margin:5px 0;">' + ex[1] + '</div>' : ''}
-              <div style="font-size:16px;font-weight:bold;color:#333;">${ex[2]}</div>
+              <div style="font-size:16px;font-weight:bold;color:#333;">${tip.title.startsWith('🧩') ? ex[2].replace(/^(I want |Where is the |Do you have |Would you like |I can )(.+?)(\??)$/, '$1<span style="color:#1565C0;">$2</span>$3') : ex[2]}</div>
             </div>
           `;
         }).join('')}
