@@ -3168,7 +3168,7 @@ examples: [
     ? englishTips : khmerTips;
 
   container.innerHTML = tips.map(function(tip) {
-    return `
+    return heading + `
       <details style="background:linear-gradient(180deg,#FFFDF0 0%,#FFF8DC 45%,#F2D978 100%);border:1px solid #E5C84B;border-bottom:4px solid #B89A30;border-radius:12px;margin:16px 0;padding:14px;color:#333;box-shadow:0 5px 8px rgba(0,0,0,0.35),inset 0 2px 2px rgba(255,255,255,0.9);">
         <summary style="font-size:16px;font-weight:bold;cursor:pointer;">
           ${tip.title}
@@ -3176,7 +3176,15 @@ examples: [
         <p style="font-size:14px;line-height:1.6;">
           ${tip.explanation}
         </p>
-        ${tip.examples.map(function(ex) {
+        ${tip.examples.map(function(ex, i) {
+  var heading = '';
+  if (tip.title.startsWith('🧩') && i % 4 === 0) {
+    var headings = window.learningLang === 'english'
+      ? ['1. I want…', '2. Would you like…?', '3. I can…']
+      : ['1. I want…', '2. Where is…?', '3. Do you have…?'];
+
+    heading = '<div style="background:#1565C0;color:white;font-size:17px;font-weight:bold;padding:12px;border-radius:8px;margin-top:18px;text-align:center;">' + headings[i / 4] + '</div>';
+  }
           return `
             <div style="background:white;border-radius:8px;padding:12px;margin:10px 0;text-align:center;">
               <div style="font-size:20px;color:#156534;">${ex[0]}</div>
