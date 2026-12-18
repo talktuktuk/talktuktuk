@@ -1,15 +1,25 @@
 {
   "name": "Talk Tuk Tuk",
   "short_name": "Talk Tuk Tuk",
-  "description": "Learn useful Khmer phrases for everyday life in Cambodia",
+  "description": "Learn Khmer or English with video phrases, fun quizzes and offline learning.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#ffffff",
-  "theme_color": "#f4c542",
+  "theme_color": "#FFD600",
   "orientation": "portrait",
   "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
   ]
 }
