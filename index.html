@@ -533,7 +533,7 @@ button:not(:disabled):active {
   <div class="main-nav">
     <button class="main-tab t-khmer active" id="mtab-phrases" onclick="showMain('phrases')">💬<br>FREE Phrases</button>
     <button class="main-tab t-kids" id="mtab-quiz" onclick="showMain('quiz')">🎯<br>Quiz</button>
-    <button class="main-tab t-premium" id="mtab-premium" onclick="showMain('premium')">⭐<br>Premium</button>
+    <button class="main-tab t-premium" id="mtab-premium" onclick="showMain('premium'); if(typeof gtag === 'function') gtag('event', 'premium_tab_click');">⭐<br>Premium</button>
     <button class="main-tab t-kids" id="mtab-tips" onclick="showMain('tips')">💡<br>Tips</button>
     <button class="main-tab t-about" id="mtab-about" onclick="showMain('about')">❤️<br>About</button>
 </div>
