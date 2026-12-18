@@ -471,15 +471,16 @@ button:not(:disabled):active {
     </div>
     <h2>Talk Tuk Tuk</h2>
     <p>What would you like to learn today?<br>ថ្ងៃនេះអ្នកចង់រៀនភាសាអ្វី?</p>
-    <button class="lang-btn lang-btn-khmer" onclick="setLang('khmer')" style="position:relative;padding-left:55px;">
-  <img src="https://flagcdn.com/w80/kh.png" alt="Cambodia" style="position:absolute;left:25px;top:50%;transform:translateY(-50%);width:36px;height:24px;object-fit:contain;">
-  I want to learn Khmer
-</button>
 
-<button class="lang-btn lang-btn-english" onclick="setLang('english')" style="position:relative;padding-left:55px;">
-  <img src="https://flagcdn.com/w80/gb.png" alt="United Kingdom" style="position:absolute;left:25px;top:50%;transform:translateY(-50%);width:36px;height:24px;object-fit:contain;">
-  ខ្ញុំចង់រៀនភាសាអង់គ្លេស<br><span style="font-size:12px;">I want to learn English</span>
-</button>
+    <button class="lang-btn lang-btn-khmer" onclick="setLang('khmer'); if(typeof gtag === 'function') gtag('event', 'learn_khmer_selected');" style="position:relative;padding-left:55px;">
+      <img src="https://flagcdn.com/w80/kh.png" alt="Cambodia" style="position:absolute;left:25px;top:50%;transform:translateY(-50%);width:36px;height:24px;object-fit:contain;">
+      I want to learn Khmer
+    </button>
+
+    <button class="lang-btn lang-btn-english" onclick="setLang('english'); if(typeof gtag === 'function') gtag('event', 'learn_english_selected');" style="position:relative;padding-left:55px;">
+      <img src="https://flagcdn.com/w80/gb.png" alt="United Kingdom" style="position:absolute;left:25px;top:50%;transform:translateY(-50%);width:36px;height:24px;object-fit:contain;">
+      ខ្ញុំចង់រៀនភាសាអង់គ្លេស<br><span style="font-size:12px;">I want to learn English</span>
+    </button>
   </div>
 </div>
 
